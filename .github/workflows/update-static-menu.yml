@@ -20,7 +20,7 @@ jobs:
     runs-on: ubuntu-latest
     permissions:
       contents: write
-      
+
     steps:
       - name: Clonar repositorio
         uses: actions/checkout@v4
@@ -30,20 +30,17 @@ jobs:
       - name: Configurar Python
         uses: actions/setup-python@v5
         with:
-          python-version: '3.10'
-
-      - name: Instalar dependencias
-        run: pip install requests
+          python-version: '3.12'
 
       - name: Generar HTML Estatico
-        run: python generate_menu.py
+        run: python3 generate_menu.py
 
       - name: Commitear y subir cambios
         run: |
           git config --local user.email "action@github.com"
           git config --local user.name "GitHub Action Bot"
           git add menu-estatico.html
-          
+
           # Verifica si hay cambios reales antes de intentar operar
           if ! git diff --quiet --staged; then
             git commit -m "SEO: Menu estatico actualizado por cambio en Sheet"

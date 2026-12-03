@@ -1,13 +1,15 @@
-const CACHE_NAME = 'bandejita-cache-v4';
+const CACHE_NAME = 'bandejita-cache-v5';
 
 // Aquí listamos los archivos estáticos que queremos guardar en el teléfono del usuario
 const urlsToCache = [
   '/',
   '/index.html',
+  '/app.js',
   '/manifest.json',
   'https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap',
-  'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
   '/Imagotipo.png',
+  '/maskable_icon_x192.png',
+  '/maskable_icon_x512.png',
   '/Encabezado%20bandejita.jpg',
   '/Encabezado%20bandejita.webp'
 ];
@@ -18,7 +20,7 @@ self.addEventListener('install', event => {
     caches.open(CACHE_NAME)
       .then(cache => {
         console.log('Archivos cacheados exitosamente');
-        // Usamos addAll pero silenciamos errores si algún recurso externo falla
+        // Usamos addAll individualmente para silenciar errores si algún recurso externo falla
         return Promise.all(
           urlsToCache.map(url => {
             return cache.add(url).catch(err => console.log('Fallo al cachear: ', url, err));
@@ -29,7 +31,7 @@ self.addEventListener('install', event => {
   self.skipWaiting();
 });
 
-// 2. ACTIVACIÓN: Limpiamos cachés viejos si actualizas la versión (v2, v3...)
+// 2. ACTIVACIÓN: Limpiamos cachés viejos al actualizar la versión
 self.addEventListener('activate', event => {
   event.waitUntil(
     caches.keys().then(cacheNames => {
@@ -48,21 +50,36 @@ self.addEventListener('activate', event => {
 
 // 3. INTERCEPCIÓN (FETCH): Cómo responder cuando la app pide datos
 self.addEventListener('fetch', event => {
+  // Solo manejar peticiones GET (Cache API no soporta POST/PUT/etc.)
+  if (event.request.method !== 'GET') return;
+
   const requestUrl = new URL(event.request.url);
+  if (!requestUrl.protocol.startsWith('http')) return;
 
   // EXCEPCIÓN: NUNCA cachear el CSV de Google Sheets para garantizar que el menú esté siempre vivo
-  if (requestUrl.hostname === 'docs.google.com' || requestUrl.href.includes('output=csv')) {
+  if (
+    requestUrl.hostname === 'docs.google.com' ||
+    requestUrl.hostname.endsWith('.googleusercontent.com') ||
+    requestUrl.href.includes('output=csv')
+  ) {
     event.respondWith(fetch(event.request));
     return;
   }
 
+  // No interceptar analítica externa
+  if (
+    requestUrl.hostname.includes('googletagmanager.com') ||
+    requestUrl.hostname.includes('google-analytics.com') ||
+    requestUrl.hostname === 'analytics.google.com'
+  ) {
+    return;
+  }
+
   // PARA EL RESTO DE LA WEB (Diseño, fuentes, imágenes):
-  // Estrategia: Network First, fallback to Cache
-  // Intenta buscar en internet primero, si falla (sin conexión), muestra lo guardado.
+  // Estrategia: Network First, fallback to Cache (con ignoreSearch para ?origen=pwa)
   event.respondWith(
     fetch(event.request)
       .then(response => {
-        // Si la red funciona, actualizamos el caché silenciosamente
         if (response && response.status === 200 && response.type === 'basic') {
           const responseToCache = response.clone();
           caches.open(CACHE_NAME)
@@ -72,9 +89,15 @@ self.addEventListener('fetch', event => {
         }
         return response;
       })
-      .catch(() => {
-        // Si no hay red, buscamos en el caché
-        return caches.match(event.request);
+      .catch(async () => {
+        const cachedResponse = await caches.match(event.request, { ignoreSearch: true });
+        if (cachedResponse) {
+          return cachedResponse;
+        }
+        if (event.request.mode === 'navigate') {
+          return caches.match('/index.html');
+        }
+        return Response.error();
       })
   );
 });
