@@ -129,6 +129,7 @@ def build_html(csv_url=CSV_URL, output_path="menu-estatico.html"):
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Menú, Horarios e Historias | Bandejita De Lata San Cristóbal</title>
     <meta name="description" content="Carta de platos activos, opiniones de clientes, horarios de atención en la Urb. Mérida y reflexiones de cocina en Bandejita de Lata.">
+    <meta name="author" content="Ángel Chacón">
     <link rel="canonical" href="https://bandejitadelata.com/menu-estatico.html">
     <meta property="og:title" content="Menú, Horarios e Historias | Bandejita De Lata">
     <meta property="og:description" content="Carta de platos activos, opiniones de clientes, horarios de atención en la Urb. Mérida y reflexiones de cocina en Bandejita de Lata.">
@@ -161,6 +162,7 @@ def build_html(csv_url=CSV_URL, output_path="menu-estatico.html"):
     </div>
 
     <h1>Bandejita De Lata — Resumen de Contenidos</h1>
+    <p class="meta-info" style="text-align: center; font-size: 0.92rem;">Cocina de autor en San Cristóbal, Táchira, a cargo de Ángel Chacón, cocinero.</p>
 """
 
     if menu_por_categoria:
@@ -198,7 +200,7 @@ def build_html(csv_url=CSV_URL, output_path="menu-estatico.html"):
     </div>\n"""
 
     if bloque_blog:
-        html_content += '\n    <div class="categoria-bloque">\n        <h2>Aguamiel Con Leche — Reflexiones del Cocinero</h2>\n    </div>\n'
+        html_content += '\n    <div class="categoria-bloque">\n        <h2>Aguamiel Con Leche — Reflexiones de Ángel Chacón, cocinero</h2>\n    </div>\n'
         for b in bloque_blog:
             html_content += f"""    <div class="item-row">
         <div class="item-header">
