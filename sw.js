@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bandejita-cache-v5';
+const CACHE_NAME = 'bandejita-cache-v6';
 
 // Aquí listamos los archivos estáticos que queremos guardar en el teléfono del usuario
 const urlsToCache = [
@@ -6,7 +6,7 @@ const urlsToCache = [
   '/index.html',
   '/app.js',
   '/manifest.json',
-  'https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap',
+  'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap',
   '/Imagotipo.png',
   '/maskable_icon_x192.png',
   '/maskable_icon_x512.png',
@@ -66,11 +66,13 @@ self.addEventListener('fetch', event => {
     return;
   }
 
-  // No interceptar analítica externa
+  // No interceptar analítica externa ni scripts de Cloudflare
   if (
     requestUrl.hostname.includes('googletagmanager.com') ||
     requestUrl.hostname.includes('google-analytics.com') ||
-    requestUrl.hostname === 'analytics.google.com'
+    requestUrl.hostname === 'analytics.google.com' ||
+    requestUrl.hostname.includes('cloudflareinsights.com') ||
+    requestUrl.pathname.startsWith('/cdn-cgi/')
   ) {
     return;
   }
@@ -95,7 +97,7 @@ self.addEventListener('fetch', event => {
           return cachedResponse;
         }
         if (event.request.mode === 'navigate') {
-          return caches.match('/index.html');
+          return (await caches.match('/index.html')) || Response.error();
         }
         return Response.error();
       })

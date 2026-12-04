@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <meta name="robots" content="noindex">
+    <title>Página no encontrada | Bandejita De Lata</title>
+    <link rel="icon" type="image/png" href="/Imagotipo.png">
+    <meta name="theme-color" content="#135c96">
+    <style>
+        :root {
+            --paper: #f7f5f0;
+            --blue: #135c96;
+            --green-dark: #44601b;
+            --green-dark-hover: #364e15;
+            --ink: #2a2a2a;
+            --muted: #545450;
+            --white: #ffffff;
+            --rule: rgba(19, 92, 150, 0.24);
+        }
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--paper);
+            color: var(--ink);
+        }
+        main {
+            max-width: 480px;
+            width: 100%;
+            background: var(--white);
+            padding: 40px 28px;
+            text-align: center;
+            border: 1px solid var(--rule);
+        }
+        img {
+            height: 76px;
+            width: auto;
+            margin-bottom: 16px;
+        }
+        .code {
+            font-size: 0.78rem;
+            font-weight: 600;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: var(--muted);
+            margin: 0 0 8px 0;
+        }
+        h1 {
+            margin: 0 0 12px 0;
+            font-family: Georgia, serif;
+            font-size: 1.75rem;
+            color: var(--blue);
+        }
+        p {
+            margin: 0 0 28px 0;
+            line-height: 1.65;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+        .actions {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            align-items: center;
+        }
+        .btn-primary {
+            display: inline-block;
+            background: var(--green-dark);
+            color: var(--white);
+            text-decoration: none;
+            font-weight: 600;
+            padding: 12px 28px;
+            font-size: 0.92rem;
+        }
+        .btn-primary:hover {
+            background: var(--green-dark-hover);
+        }
+        .btn-secondary {
+            color: var(--blue);
+            font-weight: 600;
+            font-size: 0.88rem;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+        a:focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 3px;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <img src="/Imagotipo.png" alt="Logo Bandejita De Lata" width="182" height="192">
+        <p class="code">Error 404</p>
+        <h1>Esta página no está disponible</h1>
+        <p>El enlace que buscas no existe o fue movido. Puedes volver al menú digital para ver los platos activos y horarios.</p>
+        <div class="actions">
+            <a href="/" class="btn-primary">Ir al menú digital</a>
+            <a href="/menu-estatico.html" class="btn-secondary">Ver versión de lectura directa</a>
+        </div>
+    </main>
+</body>
+</html>

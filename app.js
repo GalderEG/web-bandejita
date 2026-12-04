@@ -11,8 +11,32 @@ const TELEFONO = "584120767007";
 const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vSfR6ILf3cDq51hVw-GBANJ1wpfH5NrKgBgPvaYMAUeSiWLpWUCsCPJIkA5m-Ok1E7NpPtJtLzfAURH/pub?gid=0&single=true&output=csv";
 
 let timerInterval = null;
+let toastTimer = null;
+let newsCounter = 0;
+let blogCounter = 0;
 
-// Iconos SVG inline (sin dependencias externas ni riesgos de CDN)
+const VALID_TABS = ['menu', 'inicio', 'blog'];
+const TAB_TITLES = {
+    inicio: 'La Casa | Bandejita De Lata',
+    menu: 'Bandejita De Lata | Cocina de Autor y Delivery en San Cristóbal',
+    blog: 'Aguamiel Con Leche — Blog | Bandejita De Lata'
+};
+
+function prefersReducedMotion() {
+    return Boolean(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
+}
+
+function showToast(message) {
+    const toast = document.getElementById('toast');
+    if (!toast) return;
+    toast.textContent = message;
+    toast.classList.add('show');
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+    }, 2800);
+}
+
 const SVG_NS = "http://www.w3.org/2000/svg";
 const SVG_ICONS = {
     bullhorn: {
@@ -55,7 +79,6 @@ function createSvgIcon(name, extraClass = '') {
     return svg;
 }
 
-// Normaliza texto eliminando diacríticos y espacios sobrantes
 function normalizeText(str) {
     return String(str || '')
         .normalize('NFD')
@@ -64,7 +87,6 @@ function normalizeText(str) {
         .trim();
 }
 
-// Renderizado seguro sin innerHTML: solo permite <b>, <i>, <strong>, <em> y <br> sin atributos
 function appendSafeFormattedText(container, text) {
     const str = String(text || '');
     const tokenRegex = /<(\/?)(b|i|strong|em|br)\s*\/?>/gi;
@@ -104,78 +126,95 @@ function appendSafeFormattedText(container, text) {
     }
 }
 
-// Sticky nav con IntersectionObserver (sin listener de scroll ni reflows forzados)
-function initStickyNavObserver() {
-    const headerEl = document.getElementById('main-header');
-    const navEl = document.getElementById('sticky-nav');
-    if (!headerEl || !navEl) return;
-
-    if ('IntersectionObserver' in window) {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach((entry) => {
-                    if (entry.isIntersecting) {
-                        navEl.classList.remove('scrolled-mode');
-                    } else {
-                        navEl.classList.add('scrolled-mode');
-                    }
-                });
-            },
-            { root: null, rootMargin: '-50px 0px 0px 0px', threshold: 0 }
-        );
-        observer.observe(headerEl);
+function switchTab(tabName, { updateHash = true, scrollTop = true, track = true } = {}) {
+    const targetTab = VALID_TABS.includes(tabName) ? tabName : 'menu';
+    if (track) {
+        gtag('event', 'cambio_pestana', { 'nombre_pestana': targetTab });
     }
-}
 
-// CAMBIO DE PESTAÑAS Y EVENTO GTAG
-function switchTab(tabName) {
-    gtag('event', 'cambio_pestana', { 'nombre_pestana': tabName });
+    document.body.dataset.tab = targetTab;
 
-    document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
-    const targetSection = document.getElementById(tabName);
-    if (targetSection) targetSection.classList.add('active');
-
-    document.querySelectorAll('.tab-btn').forEach(el => {
-        el.classList.toggle('active', el.dataset.tab === tabName);
+    document.querySelectorAll('.view-section').forEach(el => {
+        const isActive = el.id === targetTab;
+        el.classList.toggle('active', isActive);
+        el.hidden = !isActive;
     });
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    document.querySelectorAll('.tab-btn').forEach(el => {
+        const isActive = el.dataset.tab === targetTab;
+        el.classList.toggle('active', isActive);
+        el.setAttribute('aria-selected', String(isActive));
+        el.setAttribute('tabindex', isActive ? '0' : '-1');
+    });
+
+    document.title = TAB_TITLES[targetTab];
+
+    const bandBlogBtnLabel = document.querySelector('#band-blog-btn span');
+    if (bandBlogBtnLabel) {
+        bandBlogBtnLabel.textContent = targetTab === 'blog' ? 'Explorar La Carta' : 'Leer las historias';
+    }
+
+    if (updateHash) {
+        const nextHash = `#${targetTab}`;
+        if (window.location.hash !== nextHash) {
+            history.replaceState(null, '', nextHash);
+        }
+    }
+
+    if (scrollTop) {
+        window.scrollTo({ top: 0, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    }
 
     const handleText = document.getElementById('social-handle');
     const groupBandejita = document.getElementById('social-bandejita');
     const groupAngel = document.getElementById('social-angel');
 
-    if (tabName === 'blog') {
-        handleText.textContent = "@angelchaconcocinero";
-        groupBandejita.classList.remove('active');
-        groupAngel.classList.add('active');
-    } else {
-        handleText.textContent = "@bandejitadelata";
-        groupAngel.classList.remove('active');
-        groupBandejita.classList.add('active');
+    if (handleText && groupBandejita && groupAngel) {
+        if (targetTab === 'blog') {
+            handleText.textContent = "@angelchaconcocinero";
+            groupBandejita.classList.remove('active');
+            groupAngel.classList.add('active');
+        } else {
+            handleText.textContent = "@bandejitadelata";
+            groupAngel.classList.remove('active');
+            groupBandejita.classList.add('active');
+        }
     }
 }
 
 function irAHorarios() {
-    switchTab('inicio');
+    switchTab('inicio', { scrollTop: false });
     setTimeout(() => {
         const el = document.getElementById('anchor-horarios');
-        if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 300);
+        if (el) el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+    }, 100);
 }
 
 function sharePage() {
+    const isBlog = document.getElementById('blog')?.classList.contains('active');
+    const shareData = isBlog
+        ? {
+            title: 'Aguamiel Con Leche | Ángel Chacón',
+            text: 'Reflexiones de un cocinero | Bandejita De Lata',
+            url: 'https://bandejitadelata.com/#blog'
+        }
+        : {
+            title: 'Bandejita De Lata',
+            text: 'Nuestro menú y precios | Bandejita De Lata',
+            url: 'https://bandejitadelata.com/'
+        };
+
     gtag('event', 'compartir_pagina', { 'metodo': navigator.share ? 'Nativo' : 'Portapapeles' });
     if (navigator.share) {
-        navigator.share({
-            title: 'Bandejita de Lata',
-            text: 'Nuestro menú y precios | Bandejita de Lata',
-            url: 'https://bandejitadelata.com'
-        }).catch(console.error);
-    } else if (navigator.clipboard) {
-        navigator.clipboard.writeText('https://bandejitadelata.com')
-            .then(() => alert('¡Enlace copiado al portapapeles!'))
-            .catch(console.error);
+        navigator.share(shareData).catch((err) => {
+            if (err && err.name !== 'AbortError') console.error(err);
+        });
+    } else if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareData.url)
+            .then(() => showToast('Enlace copiado al portapapeles'))
+            .catch(() => showToast('Copia este enlace: ' + shareData.url));
+    } else {
+        showToast('Copia este enlace: ' + shareData.url);
     }
 }
 
@@ -183,18 +222,19 @@ function toggleBlogCard(card) {
     const wrapper = card.querySelector('.blog-text-wrapper');
     const btn = card.querySelector('.read-more-btn');
     const tituloBlog = card.querySelector('.blog-title').textContent;
+    const willExpand = wrapper.classList.contains('collapsed');
 
-    if (wrapper.classList.contains('collapsed')) {
-        wrapper.classList.remove('collapsed');
-        wrapper.classList.add('expanded');
+    wrapper.classList.toggle('collapsed', !willExpand);
+    wrapper.classList.toggle('expanded', willExpand);
+    btn.setAttribute('aria-expanded', String(willExpand));
+
+    if (willExpand) {
         btn.replaceChildren(
             document.createTextNode('Leer menos '),
             createSvgIcon('chevron-up')
         );
         gtag('event', 'leer_blog', { 'titulo': tituloBlog });
     } else {
-        wrapper.classList.remove('expanded');
-        wrapper.classList.add('collapsed');
         btn.replaceChildren(
             document.createTextNode('Leer historia completa '),
             createSvgIcon('chevron-down')
@@ -204,7 +244,7 @@ function toggleBlogCard(card) {
             const navHeight = document.getElementById('sticky-nav').offsetHeight;
             const cardPosition = card.getBoundingClientRect().top + window.scrollY;
             const offset = cardPosition - navHeight - 20;
-            window.scrollTo({ top: offset, behavior: 'smooth' });
+            window.scrollTo({ top: offset, behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
         }, 100);
     }
 }
@@ -216,6 +256,8 @@ function toggleNews(header) {
     const willOpen = !body.classList.contains('open');
 
     body.classList.toggle('open', willOpen);
+    body.inert = !willOpen;
+    header.setAttribute('aria-expanded', String(willOpen));
     if (oldArrow) {
         const newArrow = createSvgIcon(willOpen ? 'chevron-up' : 'chevron-down', 'arrow');
         oldArrow.replaceWith(newArrow);
@@ -258,7 +300,6 @@ function parseCSV(text) {
     return filas;
 }
 
-// Zona horaria oficial America/Caracas mediante Intl.DateTimeFormat
 function getVenezuelaDate() {
     const formatter = new Intl.DateTimeFormat('en-US', {
         timeZone: 'America/Caracas',
@@ -405,15 +446,18 @@ function startCountdown(targetDate) {
     timerInterval = setInterval(update, 1000);
 }
 
-// Constructores DOM seguros para cada bloque
 function createNewsAccordion(titulo, desc) {
+    newsCounter += 1;
+    const bodyId = `news-body-${newsCounter}`;
+
     const accordion = document.createElement('div');
     accordion.className = 'news-accordion';
 
-    const header = document.createElement('div');
+    const header = document.createElement('button');
+    header.type = 'button';
     header.className = 'news-header';
-    header.setAttribute('role', 'button');
-    header.setAttribute('tabindex', '0');
+    header.setAttribute('aria-expanded', 'false');
+    header.setAttribute('aria-controls', bodyId);
 
     const titleSpan = document.createElement('span');
     titleSpan.appendChild(createSvgIcon('bullhorn', 'icon-green'));
@@ -421,17 +465,12 @@ function createNewsAccordion(titulo, desc) {
 
     header.appendChild(titleSpan);
     header.appendChild(createSvgIcon('chevron-down', 'arrow'));
-
     header.addEventListener('click', () => toggleNews(header));
-    header.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-            e.preventDefault();
-            toggleNews(header);
-        }
-    });
 
     const body = document.createElement('div');
     body.className = 'news-body';
+    body.id = bodyId;
+    body.inert = true;
 
     const content = document.createElement('div');
     content.className = 'news-content';
@@ -448,12 +487,11 @@ function createHourItem(dias, horas) {
     item.className = 'hours-item';
 
     const spanDias = document.createElement('span');
-    spanDias.style.fontWeight = '600';
-    spanDias.style.color = 'var(--blue)';
+    spanDias.className = 'hours-days';
     spanDias.textContent = dias;
 
     const spanHoras = document.createElement('span');
-    spanHoras.style.fontSize = '0.9rem';
+    spanHoras.className = 'hours-time';
     spanHoras.textContent = horas;
 
     item.appendChild(spanDias);
@@ -461,37 +499,43 @@ function createHourItem(dias, horas) {
     return item;
 }
 
-function createReviewCard(autor, estrellas, desc) {
-    const card = document.createElement('div');
+function createReviewCard(autor, estrellasRaw, desc) {
+    const card = document.createElement('article');
     card.className = 'review-card';
 
-    const header = document.createElement('div');
-    header.className = 'review-header';
+    const top = document.createElement('div');
 
-    const authorEl = document.createElement('div');
+    const starMatches = String(estrellasRaw || '').match(/★/g);
+    const starCount = starMatches ? Math.min(Math.max(starMatches.length, 1), 5) : 5;
+    const starsEl = document.createElement('div');
+    starsEl.className = 'review-stars';
+    starsEl.setAttribute('aria-label', `${starCount} de 5 estrellas`);
+    for (let i = 0; i < starCount; i++) {
+        starsEl.appendChild(createSvgIcon('star'));
+    }
+
+    const textEl = document.createElement('blockquote');
+    textEl.className = 'review-text';
+    textEl.textContent = `«${desc}»`;
+
+    top.appendChild(starsEl);
+    top.appendChild(textEl);
+
+    const authorEl = document.createElement('cite');
     authorEl.className = 'review-author';
     authorEl.textContent = autor;
 
-    const starsEl = document.createElement('div');
-    starsEl.className = 'review-stars';
-    starsEl.textContent = estrellas;
-
-    header.appendChild(authorEl);
-    header.appendChild(starsEl);
-
-    const textEl = document.createElement('p');
-    textEl.className = 'review-text';
-    textEl.textContent = `"${desc}"`;
-
-    card.appendChild(header);
-    card.appendChild(textEl);
+    card.appendChild(top);
+    card.appendChild(authorEl);
     return card;
 }
 
 function createBlogCard(fecha, titulo, desc) {
-    const card = document.createElement('div');
+    blogCounter += 1;
+    const bodyId = `blog-body-${blogCounter}`;
+
+    const card = document.createElement('article');
     card.className = 'blog-card';
-    card.addEventListener('click', () => toggleBlogCard(card));
 
     const dateEl = document.createElement('span');
     dateEl.className = 'blog-date';
@@ -503,6 +547,7 @@ function createBlogCard(fecha, titulo, desc) {
 
     const wrapper = document.createElement('div');
     wrapper.className = 'blog-text-wrapper collapsed';
+    wrapper.id = bodyId;
 
     const content = document.createElement('div');
     content.className = 'blog-content';
@@ -512,8 +557,19 @@ function createBlogCard(fecha, titulo, desc) {
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'read-more-btn';
+    btn.setAttribute('aria-expanded', 'false');
+    btn.setAttribute('aria-controls', bodyId);
     btn.appendChild(document.createTextNode('Leer historia completa '));
     btn.appendChild(createSvgIcon('chevron-down'));
+
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        toggleBlogCard(card);
+    });
+    card.addEventListener('click', () => {
+        if (window.getSelection && window.getSelection().toString().length > 0) return;
+        toggleBlogCard(card);
+    });
 
     card.appendChild(dateEl);
     card.appendChild(titleEl);
@@ -523,60 +579,83 @@ function createBlogCard(fecha, titulo, desc) {
 }
 
 function createDishCard(plato, delaySeconds = null) {
-    const card = document.createElement('div');
-    card.className = plato.destacado ? 'card destacado' : 'card';
+    const item = document.createElement('article');
+    item.className = 'dish-item';
 
     if (delaySeconds !== null) {
-        card.style.animation = 'fadeUp 0.5s ease-out forwards';
-        card.style.animationDelay = `${delaySeconds}s`;
-        card.style.opacity = '0';
-    } else {
-        card.style.opacity = '1';
+        item.classList.add('card-enter');
+        item.style.setProperty('--enter-delay', `${delaySeconds}s`);
     }
 
-    if (plato.destacado) {
-        const badge = document.createElement('div');
-        badge.className = 'badge-rec';
-        badge.appendChild(createSvgIcon('star'));
-        badge.appendChild(document.createTextNode(' Recomendado'));
-        card.appendChild(badge);
-    }
+    const top = document.createElement('div');
+    top.className = 'dish-top';
 
-    const info = document.createElement('div');
-    info.className = 'info';
+    const titleWrap = document.createElement('div');
+    titleWrap.className = 'dish-title-wrap';
 
-    const dishName = document.createElement('div');
+    const dishName = document.createElement('span');
     dishName.className = 'dish-name';
     dishName.textContent = plato.nombre;
+    titleWrap.appendChild(dishName);
 
-    const dishDesc = document.createElement('p');
-    dishDesc.className = 'dish-desc';
-    dishDesc.textContent = plato.desc;
-
-    info.appendChild(dishName);
-    info.appendChild(dishDesc);
-
-    const priceContainer = document.createElement('div');
-    priceContainer.className = 'price-container';
-
-    const pricePill = document.createElement('div');
-    pricePill.className = 'price-pill';
-    pricePill.textContent = `${plato.simbolo}${plato.precio}`;
-    priceContainer.appendChild(pricePill);
-
-    if (plato.cantidad > 0) {
-        const isLowStock = plato.cantidad <= 5;
-        const stockLabel = document.createElement('div');
-        stockLabel.className = `stock-label ${isLowStock ? 'stock-alert' : 'stock-normal'}`;
-        stockLabel.textContent = isLowStock
-            ? `¡Solo quedan ${plato.cantidad}!`
-            : `Disponibles: ${plato.cantidad}`;
-        priceContainer.appendChild(stockLabel);
+    if (plato.destacado) {
+        const recTag = document.createElement('span');
+        recTag.className = 'dish-tag dish-tag--rec';
+        recTag.textContent = 'Especialidad';
+        titleWrap.appendChild(recTag);
     }
 
-    card.appendChild(info);
-    card.appendChild(priceContainer);
-    return card;
+    if (plato.cantidad > 0 && plato.cantidad <= 5) {
+        const lowTag = document.createElement('span');
+        lowTag.className = 'dish-tag dish-tag--low';
+        lowTag.textContent = `Últimas ${plato.cantidad}`;
+        titleWrap.appendChild(lowTag);
+    }
+
+    const priceEl = document.createElement('span');
+    priceEl.className = 'dish-price';
+    priceEl.textContent = `${plato.simbolo}${plato.precio}`;
+
+    top.appendChild(titleWrap);
+    top.appendChild(priceEl);
+    item.appendChild(top);
+
+    if (plato.desc) {
+        const descEl = document.createElement('p');
+        descEl.className = 'dish-desc';
+        descEl.textContent = plato.desc;
+        item.appendChild(descEl);
+    }
+
+    if (plato.cantidad > 5) {
+        const stockEl = document.createElement('p');
+        stockEl.className = 'dish-stock-note';
+        stockEl.textContent = `Disponibles: ${plato.cantidad}`;
+        item.appendChild(stockEl);
+    }
+
+    return item;
+}
+
+function renderMenuCategorySection(titleText, platos, withStagger = false) {
+    const section = document.createElement('section');
+    section.className = 'menu-category';
+
+    const catTitle = document.createElement('h2');
+    catTitle.className = 'category-title';
+    catTitle.textContent = titleText;
+    section.appendChild(catTitle);
+
+    const grid = document.createElement('div');
+    grid.className = 'menu-grid';
+
+    platos.forEach((plato, i) => {
+        const delay = withStagger ? Math.min(i * 0.04, 0.4) : null;
+        grid.appendChild(createDishCard(plato, delay));
+    });
+
+    section.appendChild(grid);
+    return section;
 }
 
 function formatPrice(precioRaw, modoMoneda, tasaBCV) {
@@ -605,6 +684,13 @@ function formatPrice(precioRaw, modoMoneda, tasaBCV) {
         precio: (precioUSD * tasaBCV).toFixed(2),
         simbolo: 'Bs '
     };
+}
+
+function truncateQuote(text, maxLen = 170) {
+    const clean = String(text || '').trim();
+    if (clean.length <= maxLen) return clean;
+    const sliced = clean.slice(0, maxLen).replace(/\s+\S*$/, '');
+    return `${sliced}…`;
 }
 
 async function cargarTodo() {
@@ -656,11 +742,14 @@ async function cargarTodo() {
         const reviewsContainer = document.getElementById('reviews-container');
         const reviewsBox = document.getElementById('reviews-box');
         const blogContainer = document.getElementById('blog-content');
+        const newsBox = document.getElementById('news-box');
+        const newsContent = document.getElementById('news-content');
+        const heroSchedule = document.getElementById('hero-schedule');
 
-        const noticiasNodes = [];
+        const noticiasData = [];
         const horariosNodes = [];
-        const reviewsNodes = [];
-        const blogNodes = [];
+        const reviewsData = [];
+        const blogData = [];
 
         const menuPorCategoria = {};
         const ordenCategorias = [];
@@ -683,7 +772,7 @@ async function cargarTodo() {
             const catNorm = normalizeText(categoria);
 
             if (catNorm === 'noticias') {
-                noticiasNodes.push(createNewsAccordion(nombre, desc));
+                noticiasData.push({ nombre, desc });
                 return;
             }
             if (catNorm === 'horarios') {
@@ -692,11 +781,19 @@ async function cargarTodo() {
                 return;
             }
             if (catNorm === 'testimonios') {
-                reviewsNodes.push(createReviewCard(nombre, fila[2] ? fila[2].trim() : '', desc));
+                reviewsData.push({
+                    autor: nombre,
+                    estrellas: fila[2] ? fila[2].trim() : '',
+                    desc
+                });
                 return;
             }
             if (catNorm === 'blog') {
-                blogNodes.push(createBlogCard(fila[2] ? fila[2].trim() : '', nombre, desc));
+                blogData.push({
+                    fecha: fila[2] ? fila[2].trim() : '',
+                    titulo: nombre,
+                    desc
+                });
                 return;
             }
 
@@ -718,34 +815,70 @@ async function cargarTodo() {
 
         if (horariosNodes.length > 0) {
             hoursContainer.replaceChildren(...horariosNodes);
+            if (heroSchedule) {
+                heroSchedule.textContent = filasHorarios.map(([d, h]) => `${d} · ${h}`).join(' / ');
+            }
         } else {
             const emptyHours = document.createElement('p');
             emptyHours.className = 'empty-state';
-            emptyHours.textContent = 'Consultar WhatsApp';
+            emptyHours.textContent = 'Consultar por WhatsApp';
             hoursContainer.replaceChildren(emptyHours);
+            if (heroSchedule) {
+                heroSchedule.textContent = 'Horarios disponibles vía WhatsApp';
+            }
         }
 
-        if (reviewsNodes.length > 0) {
+        const bandReview = document.getElementById('band-review');
+        const featuredQuote = document.getElementById('featured-review-quote');
+        const featuredAuthor = document.getElementById('featured-review-author');
+
+        if (reviewsData.length > 0) {
+            const reviewsNodes = reviewsData.map(r => createReviewCard(r.autor, r.estrellas, r.desc));
             reviewsContainer.replaceChildren(...reviewsNodes);
             reviewsBox.style.display = 'block';
+
+            if (bandReview && featuredQuote && featuredAuthor) {
+                const topReview = reviewsData[0];
+                featuredQuote.textContent = `«${truncateQuote(topReview.desc)}»`;
+                featuredAuthor.textContent = `— ${topReview.autor}`;
+                bandReview.hidden = false;
+            }
+        } else if (bandReview) {
+            bandReview.hidden = true;
         }
 
-        if (blogNodes.length > 0) {
+        const featuredBlogTitle = document.getElementById('featured-blog-title');
+        if (blogData.length > 0) {
+            const blogNodes = blogData.map(b => createBlogCard(b.fecha, b.titulo, b.desc));
             blogContainer.replaceChildren(...blogNodes);
+            if (featuredBlogTitle) {
+                featuredBlogTitle.textContent = `Último relato: «${blogData[0].titulo}»`;
+            }
+        } else if (featuredBlogTitle) {
+            featuredBlogTitle.textContent = 'Reflexiones de un cocinero';
         }
 
         const datosTienda = checkEstadoTienda(filasHorarios);
         const estado = datosTienda.estado;
 
         const menuFragment = document.createDocumentFragment();
-        noticiasNodes.forEach(node => menuFragment.appendChild(node));
+        if (noticiasData.length > 0) {
+            if (newsBox && newsContent) {
+                const principalNews = noticiasData.map(n => createNewsAccordion(n.nombre, n.desc));
+                newsContent.replaceChildren(...principalNews);
+                newsBox.style.display = 'block';
+            }
+            noticiasData.forEach(n => menuFragment.appendChild(createNewsAccordion(n.nombre, n.desc)));
+        } else if (newsBox) {
+            newsBox.style.display = 'none';
+        }
 
         if (estado === 'CERRADO' || estado === 'DIA_NO_LABORABLE') {
-            let tituloCierre = "Fogones Apagados por Hoy";
-            let mensajeCierre = "Nuestro servicio ha finalizado. Estamos preparando los ingredientes más frescos para mañana. ¡Te esperamos!";
+            let tituloCierre = "Fogones apagados por hoy";
+            let mensajeCierre = "Mi servicio por hoy ha finalizado. Ya preparo los ingredientes más frescos para mañana.";
             if (estado === 'DIA_NO_LABORABLE') {
-                tituloCierre = "Hoy Descansamos";
-                mensajeCierre = "Hoy los fogones descansan para recargar energías y volver con más sabor. ¡Nos vemos en nuestro próximo día de servicio!";
+                tituloCierre = "Hoy descansan los fogones";
+                mensajeCierre = "Hoy apago los fogones para recargar energías y volver con más sabor. Te espero en mi próximo día de servicio.";
             }
 
             const closedState = document.createElement('div');
@@ -763,7 +896,7 @@ async function cargarTodo() {
             const closedBtn = document.createElement('button');
             closedBtn.type = 'button';
             closedBtn.className = 'closed-btn';
-            closedBtn.textContent = 'Ver Horarios';
+            closedBtn.textContent = 'Ver horarios';
             closedBtn.addEventListener('click', irAHorarios);
 
             closedState.appendChild(closedTitle);
@@ -774,27 +907,13 @@ async function cargarTodo() {
             const postresCat = ordenCategorias.find(c => normalizeText(c) === 'postres');
             if (postresCat && menuPorCategoria[postresCat]) {
                 const postresHeader = document.createElement('div');
-                postresHeader.style.textAlign = 'center';
-                postresHeader.style.margin = '40px 0 20px 0';
-
-                const h3 = document.createElement('h3');
-                h3.style.color = 'var(--blue)';
-                h3.style.fontSize = '1.2rem';
-                h3.style.marginBottom = '5px';
-                h3.textContent = '🍰 Nuestros postres siguen disponibles 🧁';
-
-                const p = document.createElement('p');
-                p.style.fontSize = '0.9rem';
-                p.style.color = '#666';
-                p.textContent = 'Aunque la cocina cerró, nuestra vitrina de postres sigue activa:';
-
-                postresHeader.appendChild(h3);
-                postresHeader.appendChild(p);
+                postresHeader.className = 'postres-closed-header';
+                const pSub = document.createElement('p');
+                pSub.className = 'postres-closed-sub';
+                pSub.textContent = 'Aunque cerré la cocina, la vitrina de postres sigue activa:';
+                postresHeader.appendChild(pSub);
                 menuFragment.appendChild(postresHeader);
-
-                menuPorCategoria[postresCat].forEach(plato => {
-                    menuFragment.appendChild(createDishCard(plato));
-                });
+                menuFragment.appendChild(renderMenuCategorySection(postresCat, menuPorCategoria[postresCat], false));
             }
         } else {
             if (estado === 'PRE_ORDEN' && datosTienda.fechaApertura) {
@@ -807,33 +926,36 @@ async function cargarTodo() {
                 const banner = document.createElement('div');
                 banner.className = 'pre-order-banner';
 
+                const infoWrap = document.createElement('div');
                 const preTitle = document.createElement('span');
                 preTitle.className = 'pre-order-title';
                 const swIcon = createSvgIcon('stopwatch');
-                swIcon.style.marginRight = '5px';
+                swIcon.style.marginRight = '6px';
                 preTitle.appendChild(swIcon);
-                preTitle.appendChild(document.createTextNode(' Calentando Fogones'));
+                preTitle.appendChild(document.createTextNode('Calentando fogones'));
+
+                const preMsg = document.createElement('p');
+                preMsg.className = 'pre-order-msg';
+                preMsg.textContent = `Puedes apartar tu pedido desde ya. Empiezo a cocinar a las ${horaStr}.`;
+
+                infoWrap.appendChild(preTitle);
+                infoWrap.appendChild(preMsg);
 
                 const countdown = document.createElement('span');
                 countdown.className = 'countdown-timer';
                 countdown.id = 'countdown';
                 countdown.textContent = '00:00:00';
 
-                const preMsg = document.createElement('p');
-                preMsg.className = 'pre-order-msg';
-                preMsg.textContent = `Puedes ir apartando tu pedido. Empezamos a cocinar a las ${horaStr}`;
-
-                banner.appendChild(preTitle);
+                banner.appendChild(infoWrap);
                 banner.appendChild(countdown);
-                banner.appendChild(preMsg);
                 menuFragment.appendChild(banner);
             }
 
             if (ordenCategorias.length === 0) {
                 const emptyWrap = document.createElement('div');
-                emptyWrap.style.textAlign = 'center';
-                emptyWrap.style.padding = '40px';
+                emptyWrap.className = 'closed-state';
                 const emptyP = document.createElement('p');
+                emptyP.className = 'empty-state';
                 emptyP.textContent = 'No hay platos disponibles en este momento.';
                 emptyWrap.appendChild(emptyP);
                 menuFragment.appendChild(emptyWrap);
@@ -846,20 +968,18 @@ async function cargarTodo() {
                         return a.nombre.localeCompare(b.nombre);
                     });
 
-                    const catTitle = document.createElement('h2');
-                    catTitle.className = 'category-title';
-                    catTitle.textContent = cat;
-                    menuFragment.appendChild(catTitle);
-
-                    platos.forEach((plato, i) => {
-                        const delay = Math.min(i * 0.05, 0.5);
-                        menuFragment.appendChild(createDishCard(plato, delay));
-                    });
+                    menuFragment.appendChild(renderMenuCategorySection(cat, platos, true));
                 });
             }
         }
 
         menuContainer.replaceChildren(menuFragment);
+
+        const isIdleState = estado === 'CERRADO' || estado === 'DIA_NO_LABORABLE' || ordenCategorias.length === 0;
+        const mobileCtaText = document.querySelector('#whatsapp-btn span');
+        if (mobileCtaText) {
+            mobileCtaText.textContent = isIdleState ? 'WhatsApp' : 'Pedir por WhatsApp';
+        }
 
         if (estado === 'PRE_ORDEN' && datosTienda.fechaApertura) {
             startCountdown(datosTienda.fechaApertura);
@@ -870,27 +990,20 @@ async function cargarTodo() {
         if (!menuContent) return;
 
         const errBox = document.createElement('div');
-        errBox.style.textAlign = 'center';
-        errBox.style.padding = '40px';
+        errBox.className = 'closed-state';
 
         const p1 = document.createElement('p');
         p1.textContent = 'Ups, hubo un problema cargando el menú.';
 
         const p2 = document.createElement('p');
-        p2.style.fontSize = '0.8rem';
-        p2.style.color = 'red';
+        p2.style.fontSize = '0.82rem';
+        p2.style.color = 'var(--alert)';
         p2.textContent = `Error: ${error.message}`;
 
         const retryBtn = document.createElement('button');
         retryBtn.type = 'button';
+        retryBtn.className = 'closed-btn';
         retryBtn.textContent = 'Reintentar';
-        retryBtn.style.padding = '10px 20px';
-        retryBtn.style.background = 'var(--blue)';
-        retryBtn.style.color = 'white';
-        retryBtn.style.border = 'none';
-        retryBtn.style.borderRadius = '5px';
-        retryBtn.style.marginTop = '10px';
-        retryBtn.style.cursor = 'pointer';
         retryBtn.addEventListener('click', () => location.reload());
 
         errBox.appendChild(p1);
@@ -901,25 +1014,74 @@ async function cargarTodo() {
 }
 
 function initEventListeners() {
-    initStickyNavObserver();
-
-    // Pestañas de navegación
-    document.querySelectorAll('.tab-btn[data-tab]').forEach(btn => {
+    const tabButtons = Array.from(document.querySelectorAll('.tab-btn[data-tab]'));
+    tabButtons.forEach((btn, idx) => {
         btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+        btn.addEventListener('keydown', (e) => {
+            let nextIdx = null;
+            if (e.key === 'ArrowRight') nextIdx = (idx + 1) % tabButtons.length;
+            else if (e.key === 'ArrowLeft') nextIdx = (idx - 1 + tabButtons.length) % tabButtons.length;
+            else if (e.key === 'Home') nextIdx = 0;
+            else if (e.key === 'End') nextIdx = tabButtons.length - 1;
+
+            if (nextIdx !== null) {
+                e.preventDefault();
+                const nextBtn = tabButtons[nextIdx];
+                switchTab(nextBtn.dataset.tab);
+                nextBtn.focus();
+            }
+        });
     });
 
-    // Enlace de WhatsApp dinámico
+    document.querySelectorAll('[data-tab-link]').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            switchTab(link.dataset.tabLink);
+        });
+    });
+
+    document.querySelectorAll('[data-open-reviews]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            switchTab('inicio', { scrollTop: false });
+            setTimeout(() => {
+                const el = document.getElementById('reviews-box');
+                if (el) el.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth' });
+            }, 100);
+        });
+    });
+
+    document.querySelectorAll('[data-open-blog]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            const isBlogActive = document.getElementById('blog')?.classList.contains('active');
+            switchTab(isBlogActive ? 'menu' : 'blog');
+        });
+    });
+
+    const reviewsContainer = document.getElementById('reviews-container');
+    document.querySelectorAll('.carousel-btn[data-carousel]').forEach(btn => {
+        btn.addEventListener('click', () => {
+            if (!reviewsContainer) return;
+            const direction = btn.dataset.carousel === 'prev' ? -1 : 1;
+            reviewsContainer.scrollBy({
+                left: direction * 300,
+                behavior: prefersReducedMotion() ? 'auto' : 'smooth'
+            });
+        });
+    });
+
     const params = new URLSearchParams(window.location.search);
     const origen = params.get('origen') || 'web';
-    const whatsappBtn = document.getElementById('whatsapp-btn');
-    if (whatsappBtn) {
-        whatsappBtn.href = `https://wa.me/${TELEFONO}?text=${encodeURIComponent("Hola Ángel, vengo de " + origen + " y quisiera hacer un pedido.")}`;
-        whatsappBtn.addEventListener('click', () => {
-            gtag('event', 'iniciar_pedido', { 'event_category': 'ventas', 'metodo': 'Boton WhatsApp' });
-        });
-    }
+    const whatsappHref = `https://wa.me/${TELEFONO}?text=${encodeURIComponent("Hola Ángel, vengo de " + origen + " y quisiera hacer un pedido.")}`;
+    ['whatsapp-btn', 'whatsapp-btn-desktop'].forEach(id => {
+        const el = document.getElementById(id);
+        if (el) {
+            el.href = whatsappHref;
+            el.addEventListener('click', () => {
+                gtag('event', 'iniciar_pedido', { 'event_category': 'ventas', 'metodo': 'Boton WhatsApp' });
+            });
+        }
+    });
 
-    // Tracking de redes sociales y botones de compartir
     document.querySelectorAll('[data-track-event]').forEach(el => {
         el.addEventListener('click', () => {
             const eventName = el.dataset.trackEvent;
@@ -939,10 +1101,23 @@ function initEventListeners() {
     document.querySelectorAll('[data-action="share"]').forEach(btn => {
         btn.addEventListener('click', sharePage);
     });
+
+    window.addEventListener('hashchange', () => {
+        const hashTab = window.location.hash.slice(1);
+        if (VALID_TABS.includes(hashTab)) {
+            switchTab(hashTab, { updateHash: false });
+        }
+    });
 }
 
 document.addEventListener("DOMContentLoaded", () => {
     initEventListeners();
+    const initialHash = window.location.hash.slice(1);
+    if (VALID_TABS.includes(initialHash)) {
+        switchTab(initialHash, { updateHash: false, scrollTop: false, track: false });
+    } else {
+        switchTab('menu', { updateHash: false, scrollTop: false, track: false });
+    }
     cargarTodo();
 });
 

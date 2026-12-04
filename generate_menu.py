@@ -2,6 +2,7 @@ import csv
 import html
 import io
 import re
+import sys
 import unicodedata
 import urllib.error
 import urllib.request
@@ -162,11 +163,12 @@ def build_html(csv_url=CSV_URL, output_path="menu-estatico.html"):
     <h1>Bandejita De Lata — Resumen de Contenidos</h1>
 """
 
-    html_content += "\n    <h2>Nuestra Carta Activa</h2>"
-    for cat, platos in menu_por_categoria.items():
-        html_content += f'\n    <div class="categoria-bloque">\n        <h3>{escape_html(cat)}</h3>\n    </div>\n'
-        for p in platos:
-            html_content += f"""    <div class="item-row">
+    if menu_por_categoria:
+        html_content += "\n    <h2>Nuestra Carta Activa</h2>"
+        for cat, platos in menu_por_categoria.items():
+            html_content += f'\n    <div class="categoria-bloque">\n        <h3>{escape_html(cat)}</h3>\n    </div>\n'
+            for p in platos:
+                html_content += f"""    <div class="item-row">
         <div class="item-header">
             <span>{escape_html(p['nombre'])}</span>
             <span>{escape_html(p['precio'])}</span>
@@ -217,4 +219,4 @@ def build_html(csv_url=CSV_URL, output_path="menu-estatico.html"):
 
 
 if __name__ == "__main__":
-    build_html()
+    sys.exit(0 if build_html() else 1)

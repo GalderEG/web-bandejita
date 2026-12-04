@@ -3,14 +3,15 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-    
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+
     <title>Bandejita De Lata | Cocina de Autor y Delivery en San Cristóbal</title>
-    
+
     <meta name="description" content="Propuesta gastronómica con 12 años de trayectoria culinaria. Pastas, pastichos y platos de autor. Delivery y Pick-up en San Cristóbal (Urb. Mérida).">
     <meta name="keywords" content="comida, san cristobal, tachira, pasticho, lasaña, delivery, pasta artesanal, cocina de autor, almuerzo, cena">
     <meta name="author" content="Ángel Chacón">
     <link rel="canonical" href="https://bandejitadelata.com/">
-    
+
     <link rel="icon" type="image/png" href="Imagotipo.png">
 
     <meta property="og:title" content="Bandejita De Lata | Menú Digital">
@@ -56,218 +57,99 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-8R15RG0VZJ"></script>
     <script src="app.js" defer></script>
 
     <style>
         :root {
-            --blue: #135c96; 
-            --green: #96b754; 
-            --soft-green: #d2dc84; 
-            --light-green-bg: #f4f8f0;
-            --alert: #d96c4a; 
-            --bg: #f9f9f9; 
-            --white: #ffffff; 
-            --text-grey: #444444;
-            --light-text: #f2f2f2; 
-            --shadow: 0 10px 30px -10px rgba(19, 92, 150, 0.12); 
+            interpolate-size: allow-keywords;
+            --paper: #f7f5f0;
+            --paper-alt: #eef3e8;
+            --blue: #135c96;
+            --blue-deep: #0e4a79;
+            --green: #96b754;
+            --green-dark: #44601b;
+            --green-dark-hover: #364e15;
+            --soft-olive: #d8e59a;
+            --alert: #a93f1f;
+            --ink: #2a2a2a;
+            --muted: #545450;
+            --white: #ffffff;
+            --rule: rgba(19, 92, 150, 0.24);
+            --rule-strong: #135c96;
+            --font-serif: 'Cormorant Garamond', Georgia, serif;
+            --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
         }
 
-        body { margin: 0; font-family: 'Montserrat', sans-serif; background-color: var(--bg); color: var(--text-grey); padding-bottom: 120px; -webkit-font-smoothing: antialiased; }
-        h1, h2, h3 { font-family: 'Playfair Display', serif; color: var(--blue); font-weight: 700; margin-top: 0; }
-        p { font-weight: 400; line-height: 1.6; margin-bottom: 10px; }
-
-        /* HEADER */
-        header {
-            height: 35vh; min-height: 250px; position: relative;
-        }
-        .header-media { position: absolute; inset: 0; display: block; }
-        .header-bg { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; }
-        header::after { content: ''; position: absolute; top:0; left:0; right:0; bottom:0; background: linear-gradient(to bottom, rgba(0,0,0,0) 60%, rgba(0,0,0,0.1)); pointer-events: none; }
-
-        .header-logo-container {
-            position: absolute; bottom: -50px; left: 50%; transform: translateX(-50%); z-index: 60;
-            background: var(--white); padding: 5px; border-radius: 50%; box-shadow: 0 5px 20px rgba(0,0,0,0.1);
-        }
-        .header-logo { width: 100px; height: 100px; object-fit: contain; border-radius: 50%; display: block; background-color: #fff; }
-        
-        /* NAV TABS */
-        .nav-tabs {
-            display: flex; flex-direction: column; justify-content: center; align-items: center;
-            background: var(--white); box-shadow: 0 2px 10px rgba(0,0,0,0.03);
-            position: sticky; top: 0; z-index: 50; padding-top: 55px; padding-bottom: 0;
-            transition: all 0.4s ease-in-out; 
-        }
-        .nav-brand-title {
-            display: none; font-family: 'Playfair Display', serif; font-weight: 700; font-size: 2.0rem; 
-            color: var(--light-text); margin-bottom: 5px; letter-spacing: 1px; text-align: center;
-        }
-        .nav-buttons-wrapper { display: flex; width: 100%; justify-content: center; transition: all 0.3s ease; }
-        .tab-btn {
-            flex: 1; max-width: 33%; padding: 15px; border: none; background: none;
-            font-family: 'Montserrat', sans-serif; font-weight: 600; text-transform: uppercase;
-            font-size: 0.75rem; color: #999; cursor: pointer; transition: 0.3s;
-            border-bottom: 3px solid transparent; letter-spacing: 1px;
-        }
-        .tab-btn.active { color: var(--blue); border-bottom: 3px solid var(--green); }
-
-        /* SCROLL MODE */
-        .nav-tabs.scrolled-mode { background-color: var(--blue); padding-top: 40px; padding-bottom: 0; box-shadow: 0 4px 20px rgba(19, 92, 150, 0.5); }
-        .nav-tabs.scrolled-mode .nav-brand-title { display: block; animation: fadeInText 0.5s ease; }
-        .nav-tabs.scrolled-mode .tab-btn { color: rgba(242, 242, 242, 0.6); padding: 12px; }
-        .nav-tabs.scrolled-mode .tab-btn.active { color: var(--white); border-bottom: 3px solid var(--green); background: rgba(255,255,255,0.05); }
-        @keyframes fadeInText { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .container { max-width: 700px; margin: 0 auto; padding: 30px 20px 10px 20px; }
-        .view-section { display: none; }
-        .view-section.active { display: block; animation: fadeUp 0.6s ease-out; }
-        @keyframes fadeUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* CLASES DE UTILIDAD PARA OPTIMIZAR HTML */
-        .section-header { text-align: center; margin-bottom: 40px; margin-top: 10px; }
-        .main-title { font-size: 2.5rem; margin-bottom: 10px; }
-        .sub-title { font-size: 1rem; color: var(--blue); letter-spacing: 1px; }
-        .divider { width: 50px; height: 2px; background: var(--green); margin: 20px auto; }
-        .card-title { font-size: 1.1rem; }
-        .icon-green { color: var(--green); margin-right: 8px; }
-        .icon-blue { margin-right: 8px; }
-        .philosophy-text { font-size: 0.9rem; color: #555; margin-top: 12px; text-align: justify; line-height: 1.8; }
-        .loading-container { text-align: center; padding: 80px 20px; }
-        .spinner-icon { font-size: 2rem; color: var(--soft-green); margin-bottom: 20px; }
-        .blog-main-title { font-size: 2rem; margin-bottom: 5px; }
-        .blog-sub-title { font-size: 0.9rem; color: #888; font-style: italic; margin-top: 0; }
-        .empty-state { text-align: center; color: #999; }
-
-        /* CARDS */
-        .info-card { background: var(--white); border-radius: 12px; padding: 25px; margin-bottom: 25px; box-shadow: var(--shadow); border-top: 4px solid var(--green); }
-        .hours-item { display: flex; justify-content: space-between; border-bottom: 1px dashed #ddd; padding: 12px 0; }
-
-        /* NOVEDADES ACORDEÓN */
-        .news-accordion { margin-bottom: 25px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid rgba(150, 183, 84, 0.3); }
-        .news-header { background: var(--light-green-bg); color: var(--blue); padding: 12px 18px; font-size: 0.85rem; font-weight: 600; cursor: pointer; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid var(--green); transition: background 0.2s; }
-        .news-header:hover { background: #eaf1e3; }
-        .news-body { max-height: 0; overflow: hidden; transition: max-height 0.4s ease; background: var(--white); }
-        .news-body.open { max-height: 500px; } 
-        .news-content { padding: 20px; font-size: 0.95rem; color: #555; line-height: 1.6; border-top: 1px solid #f0f0f0; }
-
-        /* REVIEWS */
-        .reviews-wrapper { margin-bottom: 25px; }
-        .reviews-scroll { display: flex; gap: 15px; overflow-x: auto; padding-bottom: 15px; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; }
-        .reviews-scroll::-webkit-scrollbar { display: none; }
-        .review-card { min-width: 260px; max-width: 260px; background: var(--white); border-radius: 12px; padding: 20px; box-shadow: var(--shadow); scroll-snap-align: center; border-top: 1px solid #eee; display: flex; flex-direction: column; justify-content: space-between; }
-        .review-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
-        .review-author { font-family: 'Playfair Display', serif; font-weight: 700; color: var(--blue); font-size: 1rem; }
-        .review-stars { color: var(--green); font-size: 0.9rem; letter-spacing: 1px; }
-        .review-text { font-size: 0.85rem; color: #555; font-style: italic; line-height: 1.5; }
-        
-        /* MENU STYLES */
-        .category-title { color: var(--blue); border-bottom: 1px solid #ddd; padding-bottom: 10px; margin: 40px 0 20px 0; text-transform: uppercase; letter-spacing: 2px; font-size: 1.2rem; text-align: center; }
-        
-        .card { 
-            background: var(--white); border-radius: 16px; padding: 22px; margin-bottom: 20px; 
-            box-shadow: var(--shadow); display: flex; justify-content: space-between; align-items: flex-start; 
-            transition: all 0.3s ease; border: 1px solid transparent; position: relative;
-        }
-        .card.destacado { border: 1.5px solid var(--soft-green); background: linear-gradient(to right, #ffffff, #fcfdf6); }
-        
-        .badge-rec { 
-            position: absolute; top: -10px; right: 15px; 
-            background: var(--green); color: var(--white); font-size: 0.65rem; font-weight: 600; 
-            padding: 4px 12px; border-radius: 20px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); 
-            text-transform: uppercase; letter-spacing: 0.5px; 
+        * {
+            box-sizing: border-box;
         }
 
-        .info { flex: 1; padding-right: 15px; }
-        .dish-name { font-size: 1.15rem; font-weight: 700; color: var(--blue); margin: 0 0 6px 0; font-family: 'Playfair Display', serif; }
-        .dish-desc { font-size: 0.85rem; color: #666; line-height: 1.5; text-align: justify; margin: 0; }
-        
-        .price-container { display: flex; flex-direction: column; align-items: flex-end; min-width: 95px; }
-        .price-pill { 
-            background-color: var(--light-green-bg); color: var(--blue); 
-            padding: 6px 14px; border-radius: 30px; 
-            font-weight: 700; font-size: 1rem; 
-            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        body {
+            margin: 0;
+            font-family: var(--font-sans);
+            background-color: var(--paper);
+            color: var(--ink);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-serif);
+            color: var(--blue);
+            font-weight: 600;
+            margin-top: 0;
+        }
+
+        p {
+            line-height: 1.65;
+            margin-top: 0;
+        }
+
+        :where(a:any-link, button, [role="tab"]):focus-visible {
+            outline: 3px solid var(--blue);
+            outline-offset: 3px;
+        }
+
+        .skip-link:where(:not(:focus-visible, :active)) {
+            position: absolute;
+            clip-path: inset(50%);
+            overflow: hidden;
+            width: 1px;
+            height: 1px;
+            margin: -1px;
+            padding: 0;
+            border: 0;
             white-space: nowrap;
         }
-        
-        .stock-label { font-size: 0.7rem; margin-top: 8px; font-weight: 600; letter-spacing: 0.5px; text-align: right; }
-        .stock-normal { color: #888; }
-        .stock-alert { color: var(--alert); font-weight: 700; animation: pulse-text 2s infinite; }
-        @keyframes pulse-text { 0% { opacity: 1; } 50% { opacity: 0.6; } 100% { opacity: 1; } }
-
-        /* PRE-ORDER BANNER */
-        .pre-order-banner {
-            background: linear-gradient(135deg, var(--blue), #1a6cb0);
-            color: white; padding: 20px; border-radius: 12px;
-            margin-bottom: 30px; text-align: center;
-            box-shadow: 0 5px 15px rgba(19, 92, 150, 0.2);
-            border-bottom: 4px solid var(--soft-green);
-        }
-        .countdown-timer {
-            font-family: 'Playfair Display', serif; font-size: 2rem; font-weight: 700;
-            display: block; margin: 10px 0; letter-spacing: 2px;
-        }
-        .pre-order-title { font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px; opacity: 0.9; }
-        .pre-order-msg { font-size: 0.85rem; opacity: 0.85; margin: 0; font-style: italic;}
-
-        /* ESTADO CERRADO */
-        .closed-state { text-align: center; padding: 60px 20px; animation: fadeUp 0.8s ease-out; }
-        .closed-icon { font-size: 3rem; color: #ddd; margin-bottom: 20px; }
-        .closed-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--blue); margin-bottom: 10px; }
-        .closed-text { color: #777; font-size: 0.95rem; max-width: 300px; margin: 0 auto 25px auto; line-height: 1.6; }
-        .closed-btn { background: none; border: 1px solid var(--blue); color: var(--blue); padding: 10px 25px; border-radius: 30px; cursor: pointer; font-family: 'Montserrat', sans-serif; font-weight: 600; transition: 0.3s; }
-        .closed-btn:hover { background: var(--blue); color: white; }
-
-        /* BLOG */
-        .blog-card {
-            background: var(--white); border-radius: 12px; padding: 25px; margin-bottom: 25px;
-            box-shadow: var(--shadow); border-left: 5px solid var(--blue);
-            cursor: pointer; transition: transform 0.1s ease, box-shadow 0.2s ease; touch-action: manipulation; 
-        }
-        .blog-card:active { transform: scale(0.98); box-shadow: 0 2px 10px rgba(0,0,0,0.1); }
-        .blog-date { font-size: 0.75rem; color: #999; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 5px; display: block;}
-        .blog-title { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--blue); margin-bottom: 15px; line-height: 1.2; }
-        .blog-text-wrapper { max-height: 100px; overflow: hidden; position: relative; transition: max-height 0.6s cubic-bezier(0.25, 1, 0.5, 1); }
-        .blog-text-wrapper.collapsed::after { content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 40px; background: linear-gradient(transparent, #fff); }
-        .blog-text-wrapper.expanded { max-height: 5000px; }
-        .blog-content { font-size: 0.95rem; color: #555; line-height: 1.8; text-align: justify; white-space: pre-wrap; }
-        .read-more-btn {
-            background: none; border: none; color: var(--green); font-family: 'Montserrat', sans-serif; font-weight: 600; font-size: 0.9rem;
-            cursor: pointer; margin-top: 10px; padding: 0; display: flex; align-items: center; gap: 5px; pointer-events: none; 
+        .skip-link:focus-visible {
+            position: fixed;
+            top: 12px;
+            left: 12px;
+            z-index: 200;
+            background: var(--blue);
+            color: var(--white);
+            padding: 10px 16px;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-decoration: none;
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+            outline: 2px solid var(--blue);
+            outline-offset: 2px;
         }
 
-        /* CONTACT ZONE */
-        .zone-contact { text-align: center; padding: 50px 20px; background: var(--white); border-top: 1px solid #e0e0e0; margin-top: 50px; }
-        .zone-title { font-family: 'Playfair Display', serif; font-size: 1.5rem; color: var(--blue); margin-bottom: 5px; }
-        .zone-handle { font-size: 1rem; color: #888; margin-bottom: 30px; display: block; }
-        
-        .social-group { display: none; justify-content: center; gap: 20px; flex-wrap: wrap; }
-        .social-group.active { display: flex; }
-
-        .icon-btn {
-            width: 55px; height: 55px; border-radius: 50%; background: var(--white); border: 2px solid var(--blue);
-            color: var(--blue); display: flex; align-items: center; justify-content: center; font-size: 1.5rem; 
-            text-decoration: none; transition: all 0.3s ease; box-shadow: 0 4px 10px rgba(0,0,0,0.05);
-            cursor: pointer; padding: 0;
+        .noscript-banner {
+            text-align: center;
+            padding: 36px 20px;
+            background: var(--white);
+            color: var(--alert);
+            border-bottom: 2px solid var(--alert);
+            font-size: 0.95rem;
         }
-        .icon-btn:hover { background: var(--green); color: var(--white); border-color: var(--green); transform: translateY(-5px); }
-        button.icon-btn { outline: none; } 
-
-        /* FAB */
-        .fab {
-            position: fixed; bottom: 25px; right: 20px; background-color: var(--green); color: white;
-            padding: 14px 28px; border-radius: 50px; font-family: 'Montserrat', sans-serif; font-weight: 600; 
-            font-size: 0.95rem; text-decoration: none; box-shadow: 0 4px 20px rgba(150, 183, 84, 0.4);
-            display: flex; align-items: center; gap: 10px; z-index: 100; transition: transform 0.2s; letter-spacing: 0.5px;
-            animation: pulse-green 2s infinite;
-        }
-        .fab:hover { transform: scale(1.05); animation: none; }
-        @keyframes pulse-green {
-            0% { box-shadow: 0 0 0 0 rgba(150, 183, 84, 0.7); }
-            70% { box-shadow: 0 0 0 10px rgba(150, 183, 84, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(150, 183, 84, 0); }
+        .noscript-banner a {
+            color: var(--blue);
+            font-weight: 600;
         }
 
         .sr-only {
@@ -277,8 +159,9 @@
             padding: 0;
             margin: -1px;
             overflow: hidden;
-            clip: rect(0, 0, 0, 0);
+            clip-path: inset(50%);
             border: 0;
+            white-space: nowrap;
         }
 
         .svg-icon {
@@ -289,100 +172,1242 @@
             vertical-align: -0.125em;
             flex-shrink: 0;
         }
-        .spin {
-            animation: svg-spin 1s linear infinite;
+
+        /* RETÍCULA EDITORIAL SUPERIOR */
+        .site-shell {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 0 28px;
+            display: grid;
+            grid-template-columns: repeat(12, minmax(0, 1fr));
+            align-items: stretch;
+        }
+
+        .brand-cell {
+            grid-column: 1 / 4;
+            grid-row: 1;
+            display: flex;
+            align-items: center;
+            min-height: 78px;
+            border-bottom: 1px solid var(--rule-strong);
+        }
+
+        .brand-link {
+            display: inline-flex;
+            align-items: center;
+            text-decoration: none;
+            padding: 6px 0;
+        }
+
+        .brand-mark {
+            display: block;
+            height: 54px;
+            width: auto;
+        }
+
+        .nav-cell {
+            grid-column: 4 / 10;
+            grid-row: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 78px;
+            border-bottom: 1px solid var(--rule-strong);
+        }
+
+        .nav-tablist {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 32px;
+        }
+
+        .tab-btn {
+            border: none;
+            background: none;
+            padding: 10px 2px;
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            font-weight: 500;
+            color: var(--muted);
+            cursor: pointer;
+            border-bottom: 2px solid transparent;
+            letter-spacing: 0.01em;
+            white-space: nowrap;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .tab-btn:hover {
+            color: var(--blue);
+        }
+        .tab-btn.active {
+            color: var(--blue);
+            font-weight: 600;
+            border-bottom-color: var(--green-dark);
+        }
+
+        .label-mobile {
+            display: none;
+        }
+
+        .cta-cell {
+            grid-column: 10 / 13;
+            grid-row: 1;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            min-height: 78px;
+            border-bottom: 1px solid var(--rule-strong);
+        }
+
+        .btn-order-header {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            background: var(--green-dark);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 0.84rem;
+            font-weight: 600;
+            letter-spacing: 0.02em;
+            padding: 11px 22px;
+            border: 1px solid var(--green-dark);
+            transition: background-color 0.2s, border-color 0.2s;
+            white-space: nowrap;
+        }
+        .btn-order-header:hover {
+            background: var(--green-dark-hover);
+            border-color: var(--green-dark-hover);
+        }
+
+        /* HERO ASIMÉTRICO (solo en vista La Carta) */
+        .hero-copy {
+            grid-column: 1 / 6;
+            grid-row: 2;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 46px 40px 46px 0;
+            border-bottom: 1px solid var(--rule-strong);
+        }
+
+        .hero-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.5rem, 4.4vw, 3.65rem);
+            font-weight: 600;
+            line-height: 1.03;
+            color: var(--blue);
+            margin: 0 0 22px 0;
+            letter-spacing: -0.01em;
+        }
+        .hero-title em {
+            font-style: italic;
+            font-weight: 500;
+        }
+
+        .hero-rule {
+            width: 100%;
+            max-width: 340px;
+            height: 1px;
+            background: var(--green-dark);
+            opacity: 0.45;
+            margin-bottom: 18px;
+        }
+
+        .hero-lead {
+            font-size: 0.95rem;
+            color: var(--ink);
+            margin: 0 0 8px 0;
+        }
+
+        .hero-meta {
+            font-size: 0.84rem;
+            color: var(--muted);
+            margin: 0;
+            font-variant-numeric: tabular-nums;
+        }
+
+        .hero-media {
+            grid-column: 6 / 13;
+            grid-row: 2;
+            padding: 32px 0;
+            border-bottom: 1px solid var(--rule-strong);
+            display: flex;
+            align-items: center;
+        }
+
+        .header-media {
+            display: block;
+            width: 100%;
+            height: 100%;
+            min-height: 320px;
+            max-height: 390px;
+            overflow: hidden;
+        }
+
+        .header-bg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+            display: block;
+        }
+
+        body:not([data-tab="menu"]) .hero-copy,
+        body:not([data-tab="menu"]) .hero-media {
+            display: none;
+        }
+
+        /* CONTENIDO PRINCIPAL */
+        .container {
+            grid-column: 1 / -1;
+            grid-row: 3;
+            padding: 40px 0 64px;
+            min-width: 0;
+        }
+
+        .view-section {
+            display: none;
+        }
+        .view-section.active {
+            display: block;
+        }
+
+        .loading-container {
+            text-align: center;
+            padding: 72px 20px;
+        }
+        .spinner-icon {
+            font-size: 1.75rem;
+            color: var(--blue);
+            margin-bottom: 16px;
+        }
+        .status-msg {
+            color: var(--muted);
+            font-style: italic;
+            font-size: 0.92rem;
+            margin: 0;
+        }
+        .empty-state {
+            text-align: center;
+            color: var(--muted);
+            font-size: 0.92rem;
+        }
+
+        /* NOVEDADES (ACORDEÓN EDITORIAL) */
+        .news-accordion {
+            margin-bottom: 24px;
+            border: 1px solid var(--rule);
+            background: var(--paper-alt);
+        }
+        .news-header {
+            width: 100%;
+            border: none;
+            background: transparent;
+            color: var(--blue);
+            padding: 13px 18px;
+            font-family: var(--font-sans);
+            font-size: 0.88rem;
+            font-weight: 600;
+            text-align: left;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            transition: background-color 0.2s;
+        }
+        .news-header:hover {
+            background: rgba(19, 92, 150, 0.05);
+        }
+        .news-body {
+            block-size: 0;
+            overflow: hidden;
+            transition: block-size 0.35s ease;
+            background: var(--white);
+        }
+        .news-body.open {
+            block-size: auto;
+        }
+        .news-content {
+            padding: 18px 20px;
+            font-size: 0.92rem;
+            color: var(--ink);
+            line-height: 1.65;
+            border-top: 1px solid var(--rule);
+        }
+        .icon-green {
+            color: var(--green-dark);
+            margin-right: 8px;
+        }
+        .icon-blue {
+            color: var(--blue);
+            margin-right: 8px;
+        }
+
+        /* BANNER PRE-ORDEN */
+        .pre-order-banner {
+            background: var(--blue);
+            color: var(--white);
+            padding: 24px 28px;
+            margin-bottom: 32px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+        }
+        .pre-order-title {
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--soft-olive);
+            display: block;
+            margin-bottom: 4px;
+        }
+        .pre-order-msg {
+            font-size: 0.92rem;
+            margin: 0;
+            color: var(--white);
+        }
+        .countdown-timer {
+            font-family: var(--font-serif);
+            font-size: 2.2rem;
+            font-weight: 600;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: 0.06em;
+            color: var(--white);
+        }
+
+        /* LA CARTA IMPRESA */
+        .menu-category {
+            margin-bottom: 40px;
+        }
+        .menu-category:last-child {
+            margin-bottom: 0;
+        }
+        .category-title {
+            font-family: var(--font-sans);
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.16em;
+            color: var(--blue);
+            border-bottom: 1px solid var(--rule-strong);
+            padding-bottom: 10px;
+            margin: 0 0 4px 0;
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 48px;
+        }
+
+        .dish-item {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--rule);
+            opacity: 1;
+        }
+        .dish-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 16px;
+        }
+        .dish-title-wrap {
+            min-width: 0;
+        }
+        .dish-name {
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 1.02rem;
+            color: var(--ink);
+        }
+        .dish-tag {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.06rem;
+            font-weight: 600;
+            margin-left: 8px;
+            white-space: nowrap;
+        }
+        .dish-tag--rec {
+            color: var(--green-dark);
+        }
+        .dish-tag--low {
+            color: var(--alert);
+        }
+        .dish-price {
+            font-variant-numeric: tabular-nums;
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--ink);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+        .dish-desc {
+            margin: 6px 0 0 0;
+            font-size: 0.87rem;
+            color: var(--muted);
+            line-height: 1.55;
+        }
+        .dish-stock-note {
+            margin: 6px 0 0 0;
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* ESTADO CERRADO */
+        .closed-state {
+            text-align: center;
+            padding: 40px 24px;
+            border-top: 1px solid var(--rule);
+            border-bottom: 1px solid var(--rule);
+            margin-bottom: 0;
+        }
+        .closed-icon {
+            font-size: 2.2rem;
+            color: var(--blue);
+            opacity: 0.65;
+            margin-bottom: 16px;
+        }
+        .closed-title {
+            font-family: var(--font-serif);
+            font-size: 2rem;
+            color: var(--blue);
+            margin: 0 0 10px 0;
+        }
+        .closed-text {
+            color: var(--muted);
+            font-size: 0.94rem;
+            max-width: 420px;
+            margin: 0 auto 24px;
+            line-height: 1.65;
+        }
+        .closed-btn {
+            background: transparent;
+            border: 1px solid var(--blue);
+            color: var(--blue);
+            padding: 10px 24px;
+            cursor: pointer;
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .closed-btn:hover {
+            background: var(--blue);
+            color: var(--white);
+        }
+        .postres-closed-header {
+            margin: 36px 0 12px;
+        }
+        .postres-closed-sub {
+            font-size: 0.9rem;
+            color: var(--muted);
+            margin: 4px 0 0;
+        }
+
+        /* LA CASA (PRINCIPAL) */
+        .house-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.55fr) minmax(300px, 1fr);
+            gap: 44px;
+            align-items: start;
+        }
+        .editorial-h2 {
+            font-family: var(--font-serif);
+            font-size: clamp(1.85rem, 3vw, 2.35rem);
+            color: var(--blue);
+            margin: 0 0 20px 0;
+            line-height: 1.1;
+        }
+        .editorial-h2 em {
+            font-style: italic;
+            font-weight: 500;
+        }
+        .editorial-h2-sm {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            color: var(--blue);
+            margin: 0 0 16px 0;
+        }
+        .philosophy-text {
+            font-size: 0.96rem;
+            color: var(--ink);
+            margin: 0 0 18px 0;
+            line-height: 1.8;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .house-sidebar {
+            background: var(--white);
+            border: 1px solid var(--rule);
+            padding: 26px 24px;
+        }
+        .hours-item {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: baseline;
+            gap: 4px 12px;
+            border-bottom: 1px solid var(--rule);
+            padding: 12px 0;
+            font-size: 0.9rem;
+        }
+        .hours-item:last-child {
+            border-bottom: none;
+        }
+        .hours-days {
+            font-weight: 600;
+            color: var(--blue);
+            white-space: nowrap;
+        }
+        .hours-time {
+            color: var(--ink);
+            font-variant-numeric: tabular-nums;
+            white-space: nowrap;
+        }
+        .house-meta-list {
+            margin-top: 20px;
+            padding-top: 16px;
+            border-top: 1px solid var(--rule);
+            font-size: 0.85rem;
+            color: var(--muted);
+        }
+        .house-meta-list p {
+            margin: 0 0 8px 0;
+        }
+        .house-map-link {
+            color: var(--blue);
+            font-weight: 600;
+            text-decoration: underline;
+            text-underline-offset: 3px;
+        }
+
+        /* RESEÑAS EN LA CASA */
+        .reviews-wrapper {
+            border-top: 1px solid var(--rule-strong);
+            padding-top: 36px;
+            margin-top: 48px;
+        }
+        .reviews-header-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 16px;
+            margin-bottom: 24px;
+        }
+        .reviews-header-row .editorial-h2 {
+            margin: 0;
+        }
+        .carousel-controls {
+            display: flex;
+            gap: 8px;
+            flex-shrink: 0;
+        }
+        .carousel-btn {
+            width: 38px;
+            height: 38px;
+            border: 1px solid var(--blue);
+            background: var(--white);
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            padding: 0;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .carousel-btn:hover {
+            background: var(--blue);
+            color: var(--white);
+        }
+        .reviews-scroll {
+            display: flex;
+            gap: 20px;
+            overflow-x: auto;
+            padding-bottom: 8px;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+        }
+        @supports not (scrollbar-width: none) {
+            .reviews-scroll::-webkit-scrollbar {
+                display: none;
+            }
+        }
+        .review-card {
+            min-width: 280px;
+            max-width: 300px;
+            background: var(--white);
+            border: 1px solid var(--rule);
+            padding: 22px;
+            scroll-snap-align: start;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 14px;
+        }
+        .review-stars {
+            display: inline-flex;
+            gap: 3px;
+            color: var(--green-dark);
+            font-size: 0.85rem;
+            margin-bottom: 8px;
+        }
+        .review-text {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: 1.12rem;
+            color: var(--ink);
+            line-height: 1.45;
+            margin: 0;
+        }
+        .review-author {
+            font-size: 0.78rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.06em;
+            color: var(--blue);
+        }
+
+        /* BLOG AGUAMIEL CON LECHE */
+        .blog-shell {
+            max-width: 740px;
+            margin: 0 auto;
+        }
+        .blog-header {
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--rule-strong);
+            margin-bottom: 8px;
+        }
+        .blog-main-title {
+            font-family: var(--font-serif);
+            font-size: clamp(2.1rem, 3.5vw, 2.75rem);
+            color: var(--blue);
+            margin: 0 0 6px 0;
+        }
+        .blog-main-title em {
+            font-style: italic;
+            font-weight: 500;
+        }
+        .blog-sub-title {
+            font-size: 0.92rem;
+            color: var(--muted);
+            font-style: italic;
+            margin: 0;
+        }
+        .blog-card {
+            padding: 28px 0;
+            border-bottom: 1px solid var(--rule);
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+        .blog-date {
+            font-size: 0.75rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            margin-bottom: 6px;
+            display: block;
+        }
+        .blog-title {
+            font-family: var(--font-serif);
+            font-size: 1.75rem;
+            color: var(--blue);
+            margin: 0 0 14px 0;
+            line-height: 1.18;
+        }
+        .blog-text-wrapper {
+            block-size: 112px;
+            overflow: hidden;
+            position: relative;
+            transition: block-size 0.45s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .blog-text-wrapper.collapsed::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 44px;
+            background: linear-gradient(transparent, var(--paper));
+        }
+        .blog-text-wrapper.expanded {
+            block-size: auto;
+        }
+        .blog-content {
+            font-size: 0.96rem;
+            color: var(--ink);
+            line-height: 1.8;
+            white-space: pre-wrap;
+            text-align: justify;
+            hyphens: auto;
+        }
+        .read-more-btn {
+            background: none;
+            border: none;
+            color: var(--green-dark);
+            font-family: var(--font-sans);
+            font-weight: 600;
+            font-size: 0.88rem;
+            cursor: pointer;
+            margin-top: 12px;
+            padding: 4px 0;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        .read-more-btn:hover {
+            color: var(--blue);
+        }
+
+        /* FRANJA INFERIOR AZUL PELTRE */
+        .editorial-band {
+            background: var(--blue);
+            color: var(--white);
+        }
+        .editorial-band :where(a:any-link, button):focus-visible {
+            outline: 3px solid var(--white);
+            outline-offset: 3px;
+        }
+        .editorial-band-inner {
+            max-width: 1120px;
+            margin: 0 auto;
+            padding: 48px 28px;
+            display: grid;
+            grid-template-columns: 1.2fr 1fr;
+            align-items: center;
+        }
+        .band-review {
+            padding-right: 48px;
+            border-right: 1px solid rgba(247, 245, 240, 0.25);
+        }
+        .band-kicker-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 14px;
+            flex-wrap: wrap;
+        }
+        .band-stars {
+            display: inline-flex;
+            gap: 3px;
+            color: var(--soft-olive);
+            font-size: 0.88rem;
+        }
+        .band-kicker {
+            font-size: 0.72rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--soft-olive);
+            display: inline-block;
+        }
+        .band-quote {
+            font-family: var(--font-serif);
+            font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+            font-weight: 500;
+            line-height: 1.32;
+            color: var(--white);
+            margin: 0 0 18px 0;
+        }
+        .band-review-footer {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+        }
+        .band-author {
+            font-style: normal;
+            font-size: 0.88rem;
+            color: rgba(255, 255, 255, 0.88);
+        }
+        .band-link {
+            background: none;
+            border: none;
+            border-bottom: 1px solid rgba(216, 229, 154, 0.6);
+            color: var(--soft-olive);
+            font-family: var(--font-sans);
+            font-size: 0.84rem;
+            font-weight: 600;
+            padding: 2px 0;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s, border-color 0.2s;
+        }
+        .band-link:hover {
+            color: var(--white);
+            border-bottom-color: var(--white);
+        }
+
+        .band-blog {
+            padding-left: 48px;
+        }
+        .band-blog-title {
+            font-family: var(--font-serif);
+            font-style: italic;
+            font-size: clamp(1.7rem, 2.5vw, 2.15rem);
+            font-weight: 500;
+            color: var(--white);
+            margin: 8px 0 8px 0;
+            line-height: 1.15;
+        }
+        .band-blog-sub {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.88);
+            margin: 0 0 18px 0;
+        }
+        .band-cta {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 11px 22px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.78);
+            color: var(--white);
+            font-family: var(--font-sans);
+            font-size: 0.85rem;
+            font-weight: 600;
+            letter-spacing: 0.03em;
+            cursor: pointer;
+            transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+        }
+        .band-cta:hover {
+            background: var(--paper);
+            color: var(--blue);
+            border-color: var(--paper);
+        }
+
+        /* FOOTER SOBRIO */
+        .zone-contact {
+            background: var(--paper);
+            border-top: 1px solid var(--rule);
+            padding: 40px 24px 44px;
+            text-align: center;
+        }
+        .zone-title {
+            font-family: var(--font-serif);
+            font-size: 1.55rem;
+            color: var(--blue);
+            margin: 0 0 4px 0;
+        }
+        .zone-handle {
+            font-size: 0.88rem;
+            color: var(--muted);
+            margin-bottom: 22px;
+            display: block;
+        }
+        .social-group {
+            display: none;
+            justify-content: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .social-group.active {
+            display: flex;
+        }
+        .icon-btn {
+            width: 44px;
+            height: 44px;
+            background: var(--white);
+            border: 1px solid var(--rule-strong);
+            color: var(--blue);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            text-decoration: none;
+            cursor: pointer;
+            padding: 0;
+            transition: background-color 0.2s, color 0.2s;
+        }
+        .icon-btn:hover {
+            background: var(--blue);
+            color: var(--white);
+        }
+        .footer-location {
+            font-size: 0.76rem;
+            color: var(--muted);
+            margin: 22px 0 0 0;
+            letter-spacing: 0.04em;
+        }
+
+        /* BARRA INFERIOR VERDE MÓVIL */
+        .mobile-order-bar {
+            display: none;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 32px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--blue-deep);
+            color: var(--white);
+            padding: 10px 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.25s ease;
+            z-index: 150;
+            max-width: calc(100vw - 32px);
+            text-align: center;
+        }
+        .toast.show {
+            opacity: 1;
+        }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
         }
         @keyframes svg-spin {
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
+
+        @media (prefers-reduced-motion: no-preference) {
+            .view-section.active {
+                animation: fadeUp 0.45s ease-out;
+            }
+            .dish-item.card-enter {
+                animation: fadeUp 0.4s ease-out both;
+                animation-delay: var(--enter-delay, 0s);
+            }
+            .spin {
+                animation: svg-spin 1s linear infinite;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .news-body,
+            .blog-text-wrapper {
+                transition: none;
+            }
+        }
+
+        @media (max-width: 960px) and (min-width: 768px) {
+            .nav-tablist {
+                gap: 20px;
+            }
+            .tab-btn {
+                font-size: 0.82rem;
+            }
+            .hero-copy {
+                padding: 36px 28px 36px 0;
+            }
+            .house-grid {
+                gap: 32px;
+            }
+        }
+
+        /* MÓVIL */
+        @media (max-width: 767px) {
+            body {
+                padding-bottom: calc(68px + env(safe-area-inset-bottom));
+            }
+
+            .site-shell {
+                padding: 0;
+                grid-template-columns: 1fr;
+            }
+
+            .brand-cell {
+                grid-column: 1;
+                grid-row: 1;
+                justify-content: center;
+                min-height: 64px;
+                padding: 10px 16px;
+                border-bottom: 1px solid var(--rule);
+            }
+            .brand-mark {
+                height: 48px;
+            }
+
+            .hero-media {
+                grid-column: 1;
+                grid-row: 2;
+                padding: 0;
+                border-bottom: none;
+            }
+            .header-media {
+                min-height: 0;
+                max-height: none;
+                aspect-ratio: 16 / 10;
+            }
+
+            .nav-cell {
+                grid-column: 1;
+                grid-row: 3;
+                position: sticky;
+                top: 0;
+                z-index: 60;
+                background: var(--paper);
+                min-height: 48px;
+                border-top: 1px solid var(--rule);
+                border-bottom: 1px solid var(--rule);
+                padding: 0 12px;
+            }
+            .nav-tablist {
+                width: 100%;
+                gap: 0;
+            }
+            .tab-btn {
+                flex: 1;
+                text-align: center;
+                padding: 13px 6px;
+                font-size: 0.86rem;
+            }
+            .label-desktop {
+                display: none;
+            }
+            .label-mobile {
+                display: inline;
+            }
+
+            .cta-cell {
+                display: none;
+            }
+
+            .hero-copy {
+                grid-column: 1;
+                grid-row: 4;
+                padding: 24px 20px 22px;
+                border-bottom: 1px solid var(--rule-strong);
+            }
+            .hero-title {
+                font-size: 2.35rem;
+                margin-bottom: 14px;
+            }
+            .hero-rule {
+                max-width: 100%;
+                margin-bottom: 12px;
+            }
+            .hero-lead {
+                font-size: 0.88rem;
+            }
+
+            .container {
+                grid-column: 1;
+                grid-row: 5;
+                padding: 28px 20px 44px;
+            }
+
+            .menu-grid {
+                grid-template-columns: 1fr;
+                column-gap: 0;
+            }
+
+            .house-grid {
+                grid-template-columns: 1fr;
+                gap: 32px;
+            }
+
+            .editorial-band-inner {
+                grid-template-columns: 1fr;
+                padding: 36px 20px;
+                gap: 28px;
+            }
+            .band-review {
+                padding-right: 0;
+                border-right: none;
+                padding-bottom: 28px;
+                border-bottom: 1px solid rgba(247, 245, 240, 0.25);
+            }
+            .band-blog {
+                padding-left: 0;
+            }
+
+            .mobile-order-bar {
+                position: fixed;
+                bottom: 0;
+                left: 0;
+                right: 0;
+                z-index: 100;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                background: var(--green-dark);
+                color: var(--white);
+                text-decoration: none;
+                font-weight: 600;
+                font-size: 0.94rem;
+                padding: 15px 16px calc(15px + env(safe-area-inset-bottom));
+                border-top: 1px solid rgba(255, 255, 255, 0.2);
+            }
+            .mobile-order-bar:focus-visible {
+                outline: 3px solid var(--white);
+                outline-offset: -4px;
+            }
+
+            .toast {
+                bottom: calc(68px + env(safe-area-inset-bottom));
+            }
+        }
     </style>
 </head>
-<body>
+<body data-tab="menu">
+    <a href="#main-content" class="skip-link">Saltar al contenido principal</a>
     <noscript>
-        <div style="text-align:center; padding:50px; background: #fff; color: #d96c4a; border-bottom: 2px solid #d96c4a;">
+        <div class="noscript-banner">
             <strong>JavaScript está deshabilitado en tu navegador.</strong><br>
-            Es necesario para visualizar nuestro menú interactivo. Puedes consultar la <a href="menu-estatico.html">versión de lectura directa</a> o realizar tu pedido directamente a nuestro WhatsApp: <a href="https://wa.me/584120767007">+58 412-0767007</a>
+            Puedes consultar la <a href="menu-estatico.html">versión de lectura directa</a> o escribirnos por WhatsApp al <a href="https://wa.me/584120767007">+58 412-0767007</a>.
         </div>
     </noscript>
 
-    <header id="main-header">
-        <picture class="header-media">
-            <source srcset="Encabezado%20bandejita.webp" type="image/webp">
-            <img src="Encabezado%20bandejita.jpg" alt="" class="header-bg" width="1600" height="901" fetchpriority="high" decoding="async">
-        </picture>
-        <div class="header-logo-container">
-            <img src="Imagotipo.png" alt="Logo Bandejita" class="header-logo" id="logo-img" width="100" height="100" decoding="async">
-        </div>
-    </header>
+    <div class="site-shell">
+        <header class="brand-cell" id="main-header">
+            <a href="#menu" class="brand-link" data-tab-link="menu">
+                <img src="Imagotipo.png" alt="Bandejita De Lata" class="brand-mark" width="182" height="192" decoding="async">
+            </a>
+        </header>
 
-    <nav class="nav-tabs" id="sticky-nav">
-        <div class="nav-brand-title">Bandejita De Lata</div>
-        <div class="nav-buttons-wrapper">
-            <button type="button" class="tab-btn" data-tab="inicio">Principal</button>
-            <button type="button" class="tab-btn active" data-tab="menu">Menú</button>
-            <button type="button" class="tab-btn" data-tab="blog">Blog</button>
-        </div>
-    </nav>
-
-    <div class="container">
-        <div id="inicio" class="view-section">
-            <div class="section-header">
-                <h1 class="main-title">Bandejita De Lata | Cocina de Autor</h1>
-                <p class="sub-title">COCINA DE AUTOR</p>
-                <div class="divider"></div>
+        <nav class="nav-cell" id="sticky-nav" aria-label="Navegación principal">
+            <div class="nav-tablist" role="tablist" aria-label="Secciones">
+                <button type="button" id="tab-menu" class="tab-btn active" role="tab" aria-controls="menu" aria-selected="true" tabindex="0" data-tab="menu">La Carta</button>
+                <button type="button" id="tab-inicio" class="tab-btn" role="tab" aria-controls="inicio" aria-selected="false" tabindex="-1" data-tab="inicio">La Casa</button>
+                <button type="button" id="tab-blog" class="tab-btn" role="tab" aria-controls="blog" aria-selected="false" tabindex="-1" data-tab="blog"><span class="label-desktop">Aguamiel con Leche</span><span class="label-mobile">Blog</span></button>
             </div>
+        </nav>
 
-            <div class="info-card" id="news-box" style="display:none; border-top-color: var(--blue);">
-                <h3 class="card-title"><svg class="svg-icon icon-green" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M480 32c0-12.9-7.8-24.6-19.8-29.6s-25.7-2.2-34.9 6.9L381.7 53c-48 48-113.1 75-181 75H192 160 64c-35.3 0-64 28.7-64 64v96c0 35.3 28.7 64 64 64l0 128c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32V352l8.7 0c67.9 0 133 27 181 75l43.6 43.6c9.2 9.2 22.9 11.9 34.9 6.9s19.8-16.6 19.8-29.6V300.4c18.6-8.8 32-32.5 32-60.4s-13.4-51.6-32-60.4V32zm-64 76.7V240 371.3C357.2 317.8 280.5 288 200.7 288H192V192h8.7c79.8 0 156.5-29.8 215.3-83.3z"/></svg> Novedades</h3>
-                <div id="news-content"></div>
-            </div>
-
-            <div id="anchor-horarios" style="position:relative; top:-100px; visibility:hidden;"></div>
-            <div class="info-card">
-                <h3 class="card-title"><svg class="svg-icon icon-blue" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M464 256A208 208 0 1 1 48 256a208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM232 120V256c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2V120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg> Horarios de Atención</h3>
-                <div id="hours-content"><p class="empty-state">Cargando horarios...</p></div>
-            </div>
-
-            <div id="reviews-box" class="reviews-wrapper" style="display:none;">
-                <h3 class="card-title" style="margin-bottom:15px; margin-left:5px;"><svg class="svg-icon icon-green" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg> Lo que dicen de nosotros</h3>
-                <div id="reviews-container" class="reviews-scroll"></div>
-            </div>
-
-            <div class="info-card">
-                <h3 class="card-title"><svg class="svg-icon icon-blue" viewBox="0 0 416 512" aria-hidden="true" focusable="false"><path d="M207.9 15.2c.8 4.7 16.1 94.5 16.1 128.8 0 52.3-27.8 89.6-68.9 104.6L168 486.7c.7 13.7-10.2 25.3-24 25.3H80c-13.7 0-24.7-11.5-24-25.3l12.9-238.1C27.7 233.6 0 196.2 0 144 0 109.6 15.3 19.9 16.1 15.2 19.3-5.1 61.4-5.4 64 16.3v141.2c1.3 3.4 15.1 3.2 16 0 1.4-25.3 7.9-139.2 8-141.8 3.3-20.8 44.7-20.8 47.9 0 .2 2.7 6.6 116.5 8 141.8.9 3.2 14.8 3.4 16 0V16.3c2.6-21.6 44.8-21.4 48-1.1zm119.2 285.7l-15 185.1c-1.2 14 9.9 26 23.9 26h56c13.3 0 24-10.7 24-24V24c0-13.2-10.7-24-24-24-82.5 0-221.4 178.5-64.9 300.9z"/></svg> Nuestra Filosofía</h3>
-                <!-- Corrección SEO: Frases divididas con puntos seguidos para optimizar la legibilidad y bajar el promedio de palabras por oración -->
-                <p class="philosophy-text"><strong>Bandejita de Lata</strong> es una propuesta gastronómica nacida en San Cristóbal, Táchira. Nos enfocamos exclusivamente en la cocina de autor. Contamos con una trayectoria culinaria plenamente comprometida con la excelencia. Nos especializamos en la elaboración dedicada de pasta artesanal, pastichos tradicionales y lasañas deliciosas. Cada uno de nuestros platos exclusivos se prepara desde cero. Seleccionamos rigurosamente ingredientes frescos y usamos pura mantequilla. Nuestro objetivo primordial es ofrecer una alternativa totalmente diferente para tu almuerzo y cena. Llevamos sabores honestos de forma directa a tu hogar. Para tu comodidad, ofrecemos un servicio de delivery rápido y un sistema de pick-up cómodo en la Urbanización Mérida.</p>
-                <p class="philosophy-text">Creemos firmemente que la verdadera calidad reside en el sabor real del plato. Apostamos siempre por el oficio culinario riguroso y transparente. Nos alejamos de adornos innecesarios o modas pasajeras de la industria. Cada receta disponible en el menú es el resultado directo de años de experiencia constante. Perfeccionamos diariamente las técnicas manuales en los fogones. Logramos así una cocina sincera hecha en casa. Buscamos que cada preparación evoque de inmediato buenos recuerdos. Queremos brindar una experiencia reconfortante en cada bocado.</p>
-                <p class="philosophy-text">Nuestra producción meticulosa hecha a mano está pensada para los entusiastas del buen comer. Atendemos a clientes que valoran el tiempo, la dedicación y el detalle invertido en la gastronomía artesanal. Al realizar tu pedido directo con nosotros, no solo resuelves tu comida del día. También disfrutas plenamente del compromiso de una cocina transparente. Nuestro espacio está diseñado con el único fin de ofrecer el verdadero lujo cotidiano. Trabajamos duro para que disfrutes de lo que está bien hecho.</p>
-            </div>
+        <div class="cta-cell">
+            <a href="https://wa.me/584120767007" id="whatsapp-btn-desktop" class="btn-order-header" target="_blank" rel="noopener noreferrer">
+                <svg class="svg-icon" style="font-size:1.05rem;" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+                <span>WhatsApp</span>
+            </a>
         </div>
 
-        <div id="menu" class="view-section active">
-            <div id="menu-content">
-                <div class="loading-container">
-                    <svg class="svg-icon spin spinner-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M222.7 32.1c5 16.9-4.6 34.8-21.5 39.8C121.8 95.6 64 169.1 64 256c0 106 86 192 192 192s192-86 192-192c0-86.9-57.8-160.4-137.1-184.1c-16.9-5-26.6-22.9-21.5-39.8s22.9-26.6 39.8-21.5C434.9 42.1 512 140 512 256c0 141.4-114.6 256-256 256S0 397.4 0 256C0 140 77.1 42.1 182.9 10.6c16.9-5 34.8 4.6 39.8 21.5z"/></svg>
-                    <p style="color:#999; font-style:italic;" id="status-msg">Cargando menú...</p>
+        <section class="hero-copy" aria-label="Presentación">
+            <h2 class="hero-title">Cocina sincera,<br>hecha <em>en casa.</em></h2>
+            <div class="hero-rule" aria-hidden="true"></div>
+            <p class="hero-lead">Mi cocina de autor en San Cristóbal · Cada plato cuidado en detalle · Urb. Mérida.</p>
+            <p class="hero-meta" id="hero-schedule">Cargando horarios...</p>
+        </section>
+
+        <div class="hero-media" aria-hidden="true">
+            <picture class="header-media">
+                <source srcset="Encabezado%20bandejita.webp" type="image/webp">
+                <img src="Encabezado%20bandejita.jpg" alt="" class="header-bg" width="1600" height="901" fetchpriority="high" decoding="async">
+            </picture>
+        </div>
+
+        <main class="container" id="main-content">
+            <h1 class="sr-only" id="page-heading" tabindex="-1">Bandejita De Lata — Cocina de Autor y Menú Digital</h1>
+
+            <div id="menu" class="view-section active" role="tabpanel" aria-labelledby="tab-menu">
+                <div id="menu-content">
+                    <div class="loading-container">
+                        <svg class="svg-icon spin spinner-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M222.7 32.1c5 16.9-4.6 34.8-21.5 39.8C121.8 95.6 64 169.1 64 256c0 106 86 192 192 192s192-86 192-192c0-86.9-57.8-160.4-137.1-184.1c-16.9-5-26.6-22.9-21.5-39.8s22.9-26.6 39.8-21.5C434.9 42.1 512 140 512 256c0 141.4-114.6 256-256 256S0 397.4 0 256C0 140 77.1 42.1 182.9 10.6c16.9-5 34.8 4.6 39.8 21.5z"/></svg>
+                        <p class="status-msg" id="status-msg">Cargando menú...</p>
+                    </div>
                 </div>
             </div>
-        </div>
 
-        <div id="blog" class="view-section">
-            <div style="text-align:center; margin-bottom:30px;">
-                <h2 class="blog-main-title">Aguamiel Con Leche</h2>
-                <p class="blog-sub-title">Reflexiones de un cocinero</p>
-                <div style="width: 40px; height: 3px; background: var(--blue); margin: 15px auto;"></div>
+            <div id="inicio" class="view-section" role="tabpanel" aria-labelledby="tab-inicio" hidden>
+                <div id="news-box" style="display:none; margin-bottom: 32px;">
+                    <h2 class="editorial-h2-sm"><svg class="svg-icon icon-green" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M480 32c0-12.9-7.8-24.6-19.8-29.6s-25.7-2.2-34.9 6.9L381.7 53c-48 48-113.1 75-181 75H192 160 64c-35.3 0-64 28.7-64 64v96c0 35.3 28.7 64 64 64l0 128c0 17.7 14.3 32 32 32h64c17.7 0 32-14.3 32-32V352l8.7 0c67.9 0 133 27 181 75l43.6 43.6c9.2 9.2 22.9 11.9 34.9 6.9s19.8-16.6 19.8-29.6V300.4c18.6-8.8 32-32.5 32-60.4s-13.4-51.6-32-60.4V32zm-64 76.7V240 371.3C357.2 317.8 280.5 288 200.7 288H192V192h8.7c79.8 0 156.5-29.8 215.3-83.3z"/></svg> Novedades</h2>
+                    <div id="news-content"></div>
+                </div>
+
+                <div class="house-grid">
+                    <div class="house-story">
+                        <h2 class="editorial-h2">Mi <em>filosofía</em></h2>
+                        <!-- Corrección SEO: Frases divididas con puntos seguidos para optimizar la legibilidad y bajar el promedio de palabras por oración -->
+                        <p class="philosophy-text"><strong>Bandejita de Lata</strong> es mi propuesta gastronómica en San Cristóbal, Táchira. Cuento con 12 años de trayectoria culinaria comprometida con hacer las cosas bien, cuidando el oficio y la manera en que preparo cada plato. Selecciono rigurosamente ingredientes frescos para ofrecerte una alternativa distinta en tus comidas. Llevo sabores honestos directo a tu mesa, con servicio de delivery y pick-up en la Urbanización Mérida.</p>
+                        <p class="philosophy-text">Creo firmemente que la verdadera calidad reside en el sabor real del plato. Apuesto siempre por un oficio culinario riguroso y transparente, lejos de adornos innecesarios o modas pasajeras. Cada receta disponible en la carta es el resultado directo de años de experiencia constante y de perfeccionar cada día mis técnicas en los fogones. Así logro una cocina sincera hecha en casa, pensada para evocar buenos recuerdos y brindarte una experiencia reconfortante en cada bocado.</p>
+                        <p class="philosophy-text">Cocino para quienes disfrutan del buen comer y valoran el tiempo puesto en un plato, la dedicación y el detalle puesto en cada preparación. Al hacer tu pedido directo conmigo, no solo resuelves tu comida del día: también recibes el compromiso personal de una cocina honesta, pensada para ofrecerte ese lujo cotidiano de lo que está bien hecho.</p>
+                    </div>
+
+                    <aside class="house-sidebar" id="anchor-horarios" aria-label="Horarios y ubicación">
+                        <h2 class="editorial-h2-sm"><svg class="svg-icon icon-blue" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M464 256A208 208 0 1 1 48 256a208 208 0 1 1 416 0zM0 256a256 256 0 1 0 512 0A256 256 0 1 0 0 256zM232 120V256c0 8 4 15.5 10.7 20l96 64c11 7.4 25.9 4.4 33.3-6.7s4.4-25.9-6.7-33.3L280 243.2V120c0-13.3-10.7-24-24-24s-24 10.7-24 24z"/></svg> Horarios</h2>
+                        <div id="hours-content"><p class="empty-state">Cargando horarios...</p></div>
+                        <div class="house-meta-list">
+                            <p><strong>Zona:</strong> Urb. Mérida, San Cristóbal, Táchira</p>
+                            <p><strong>Modalidad:</strong> Delivery y Pick-up</p>
+                            <p><a href="https://maps.google.com/?q=Urb.+Mérida,+San+Cristóbal,+Táchira,+Venezuela" target="_blank" rel="noopener noreferrer" class="house-map-link" data-track-event="click_ubicacion">Ver ubicación en mapa</a></p>
+                        </div>
+                    </aside>
+                </div>
+
+                <div id="reviews-box" class="reviews-wrapper" style="display:none;">
+                    <div class="reviews-header-row">
+                        <h2 class="editorial-h2">Lo que dicen <em>los comensales</em></h2>
+                        <div class="carousel-controls">
+                            <button type="button" class="carousel-btn" data-carousel="prev" aria-label="Ver reseña anterior">
+                                <svg class="svg-icon" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M9.4 233.4c-12.5 12.5-12.5 32.8 0 45.3l192 192c12.5 12.5 32.8 12.5 45.3 0s12.5-32.8 0-45.3L77.3 256 246.6 86.6c12.5-12.5 12.5-32.8 0-45.3s-32.8-12.5-45.3 0l-192 192z"/></svg>
+                            </button>
+                            <button type="button" class="carousel-btn" data-carousel="next" aria-label="Ver siguiente reseña">
+                                <svg class="svg-icon" viewBox="0 0 320 512" aria-hidden="true" focusable="false"><path d="M310.6 233.4c12.5 12.5 12.5 32.8 0 45.3l-192 192c-12.5 12.5-32.8 12.5-45.3 0s-12.5-32.8 0-45.3L242.7 256 73.4 86.6c-12.5-12.5-12.5-32.8 0-45.3s32.8-12.5 45.3 0l192 192z"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    <div id="reviews-container" class="reviews-scroll"></div>
+                </div>
             </div>
-            <div id="blog-content">
-                <p class="empty-state" style="margin-top:50px;">Pronto publicaremos nuestras historias...</p>
+
+            <div id="blog" class="view-section" role="tabpanel" aria-labelledby="tab-blog" hidden>
+                <div class="blog-shell">
+                    <div class="blog-header">
+                        <h2 class="blog-main-title">Aguamiel <em>con Leche</em></h2>
+                        <p class="blog-sub-title">Reflexiones de un cocinero</p>
+                    </div>
+                    <div id="blog-content">
+                        <p class="empty-state" style="margin-top:40px;">Pronto publicaremos nuestras historias...</p>
+                    </div>
+                </div>
             </div>
-        </div>
+        </main>
     </div>
 
-    <div class="zone-contact">
-        <div class="zone-title">Síguenos</div>
+    <section class="editorial-band" aria-label="Reseñas y diario de cocina">
+        <div class="editorial-band-inner">
+            <div class="band-review" id="band-review" hidden>
+                <div class="band-kicker-row">
+                    <div class="band-stars" aria-label="5 de 5 estrellas">
+                        <svg class="svg-icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg>
+                        <svg class="svg-icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg>
+                        <svg class="svg-icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg>
+                        <svg class="svg-icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg>
+                        <svg class="svg-icon" viewBox="0 0 576 512" aria-hidden="true" focusable="false"><path d="M316.9 18C311.6 7 300.4 0 288.1 0s-23.4 7-28.8 18L195 150.3 51.4 171.5c-12 1.8-22 10.2-25.7 21.7s-.7 24.2 7.9 32.7L137.8 329 113.2 474.7c-2 12 3 24.2 12.9 31.3s23 8 33.8 2.3l128.3-68.5 128.3 68.5c10.8 5.7 23.9 4.9 33.8-2.3s14.9-19.3 12.9-31.3L438.5 329 542.7 225.9c8.6-8.5 11.7-21.2 7.9-32.7s-13.7-19.9-25.7-21.7L381.2 150.3 316.9 18z"/></svg>
+                    </div>
+                    <span class="band-kicker">Opinión de comensal</span>
+                </div>
+                <blockquote class="band-quote" id="featured-review-quote"></blockquote>
+                <div class="band-review-footer">
+                    <cite class="band-author" id="featured-review-author"></cite>
+                    <button type="button" class="band-link" data-open-reviews>
+                        <span>Ver más reseñas</span>
+                        <svg class="svg-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="band-blog">
+                <span class="band-kicker">Diario de cocina · Blog</span>
+                <h2 class="band-blog-title">Aguamiel con Leche</h2>
+                <p class="band-blog-sub" id="featured-blog-title">Reflexiones de un cocinero</p>
+                <button type="button" class="band-cta" id="band-blog-btn" data-open-blog>
+                    <span>Leer las historias</span>
+                    <svg class="svg-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M438.6 278.6c12.5-12.5 12.5-32.8 0-45.3l-160-160c-12.5-12.5-32.8-12.5-45.3 0s-12.5 32.8 0 45.3L338.8 224 32 224c-17.7 0-32 14.3-32 32s14.3 32 32 32l306.7 0L233.4 393.4c-12.5 12.5-12.5 32.8 0 45.3s32.8 12.5 45.3 0l160-160z"/></svg>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer class="zone-contact">
+        <h2 class="zone-title">Síguenos</h2>
         <span class="zone-handle" id="social-handle">@bandejitadelata</span>
-        
+
         <div id="social-bandejita" class="social-group active">
             <a href="https://www.instagram.com/bandejitadelata/" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="Instagram" data-track-event="click_social" data-network="Instagram" data-perfil="Bandejita"><svg class="svg-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg><span class="sr-only">Instagram de Bandejita de Lata</span></a>
             <a href="https://www.tiktok.com/@bandejita.de.lata" target="_blank" rel="noopener noreferrer" class="icon-btn" aria-label="TikTok" data-track-event="click_social" data-network="TikTok" data-perfil="Bandejita"><svg class="svg-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg><span class="sr-only">TikTok de Bandejita de Lata</span></a>
@@ -398,12 +1423,15 @@
             <a href="mailto:angelchacon@protonmail.com" class="icon-btn" aria-label="Email" data-track-event="click_email" data-perfil="Angel"><svg class="svg-icon" viewBox="0 0 512 512" aria-hidden="true" focusable="false"><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4L236.8 313.6c11.4 8.5 27 8.5 38.4 0L492.8 150.4c12.1-9.1 19.2-23.3 19.2-38.4c0-26.5-21.5-48-48-48H48zM0 176V384c0 35.3 28.7 64 64 64H448c35.3 0 64-28.7 64-64V176L294.4 339.2c-22.8 17.1-54 17.1-76.8 0L0 176z"/></svg><span class="sr-only">Correo electrónico de Ángel Chacón</span></a>
             <button type="button" class="icon-btn" aria-label="Compartir" data-action="share"><svg class="svg-icon" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M352 224c53 0 96-43 96-96s-43-96-96-96s-96 43-96 96c0 4 .2 8 .7 11.9l-94.1 47C145.4 170.2 121.9 160 96 160c-53 0-96 43-96 96s43 96 96 96c25.9 0 49.4-10.2 66.6-26.9l94.1 47c-.5 3.9-.7 7.8-.7 11.9c0 53 43 96 96 96s96-43 96-96s-43-96-96-96c-25.9 0-49.4 10.2-66.6 26.9l-94.1-47c.5-3.9 .7-7.8 .7-11.9s-.2-8-.7-11.9l94.1-47C302.6 213.8 326.1 224 352 224z"/></svg><span class="sr-only">Compartir perfil de Ángel Chacón</span></button>
         </div>
-        
-        <p style="font-size: 0.75rem; color: #ccc; margin-top: 30px;">San Cristóbal, Venezuela</p>
-    </div>
 
-    <a href="https://wa.me/584120767007" id="whatsapp-btn" class="fab">
-        <svg class="svg-icon" style="font-size:1.3rem;" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg> <span>Realizar Pedido</span>
+        <p class="footer-location">San Cristóbal, Táchira · Venezuela</p>
+    </footer>
+
+    <a href="https://wa.me/584120767007" id="whatsapp-btn" class="mobile-order-bar" target="_blank" rel="noopener noreferrer">
+        <svg class="svg-icon" style="font-size:1.15rem;" viewBox="0 0 448 512" aria-hidden="true" focusable="false"><path d="M380.9 97.1C339 55.1 283.2 32 223.9 32c-122.4 0-222 99.6-222 222 0 39.1 10.2 77.3 29.6 111L0 480l117.7-30.9c32.4 17.7 68.9 27 106.1 27h.1c122.3 0 224.1-99.6 224.1-222 0-59.3-25.2-115-67.1-157zm-157 341.6c-33.2 0-65.7-8.9-94-25.7l-6.7-4-69.8 18.3L72 359.2l-4.4-7c-18.5-29.4-28.2-63.3-28.2-98.2 0-101.7 82.8-184.5 184.6-184.5 49.3 0 95.6 19.2 130.4 54.1 34.8 34.9 56.2 81.2 56.1 130.5 0 101.8-84.9 184.6-186.6 184.6zm101.2-138.2c-5.5-2.8-32.8-16.2-37.9-18-5.1-1.9-8.8-2.8-12.5 2.8-3.7 5.6-14.3 18-17.6 21.8-3.2 3.7-6.5 4.2-12 1.4-32.6-16.3-54-29.1-75.5-66-5.7-9.8 5.7-9.1 16.3-30.3 1.8-3.7.9-6.9-.5-9.7-1.4-2.8-12.5-30.1-17.1-41.2-4.5-10.8-9.1-9.3-12.5-9.5-3.2-.2-6.9-.2-10.6-.2-3.7 0-9.7 1.4-14.8 6.9-5.1 5.6-19.4 19-19.4 46.3 0 27.3 19.9 53.7 22.6 57.4 2.8 3.7 39.1 59.7 94.8 83.8 35.2 15.2 49 16.5 66.6 13.9 10.7-1.6 32.8-13.4 37.4-26.4 4.6-13 4.6-24.1 3.2-26.4-1.3-2.5-5-3.9-10.5-6.6z"/></svg>
+        <span>Pedir por WhatsApp</span>
     </a>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
 </body>
 </html>
