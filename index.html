@@ -556,7 +556,28 @@
             color: var(--green-dark);
         }
         .dish-tag--low {
+            position: relative;
+            display: inline-block;
+            padding-left: 14px;
+            margin-left: 10px;
             color: var(--alert);
+            transform-origin: left center;
+        }
+        .dish-tag--low::before,
+        .dish-tag--low::after {
+            content: "";
+            position: absolute;
+            left: 0;
+            top: 54%;
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: var(--alert);
+            transform: translateY(-50%);
+            pointer-events: none;
+        }
+        .dish-tag--low::after {
+            opacity: 0;
         }
         .dish-price {
             font-variant-numeric: tabular-nums;
@@ -1102,6 +1123,38 @@
             from { transform: rotate(0deg); }
             to { transform: rotate(360deg); }
         }
+        @keyframes stock-heartbeat {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            14% {
+                transform: scale(1.07);
+                opacity: 1;
+            }
+            28% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+            42% {
+                transform: scale(1.05);
+                opacity: 1;
+            }
+            70% {
+                transform: scale(1);
+                opacity: 0.84;
+            }
+        }
+        @keyframes stock-ping {
+            0% {
+                transform: translateY(-50%) scale(1);
+                opacity: 0.7;
+            }
+            60%, 100% {
+                transform: translateY(-50%) scale(2.8);
+                opacity: 0;
+            }
+        }
 
         @media (prefers-reduced-motion: no-preference) {
             .view-section.active {
@@ -1113,6 +1166,12 @@
             }
             .spin {
                 animation: svg-spin 1s linear infinite;
+            }
+            .dish-tag--low {
+                animation: stock-heartbeat 1.75s ease-in-out infinite;
+            }
+            .dish-tag--low::after {
+                animation: stock-ping 1.75s cubic-bezier(0, 0, 0.2, 1) infinite;
             }
         }
 
